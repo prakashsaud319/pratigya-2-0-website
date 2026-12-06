@@ -461,8 +461,16 @@ html.dark .hero h1.letter-heading{--heading-base:#b9eafa!important;--letter-acce
 .hero h1.letter-heading.text-feedback,.hero h1.letter-heading.text-feedback:hover,.hero h1.letter-heading.text-feedback:active{background:none!important;color:var(--heading-base)!important;-webkit-text-fill-color:currentColor}
 .letter-heading .heading-letter{-webkit-text-fill-color:currentColor;line-height:inherit;overflow:visible}
 .hero h1 .heading-word{overflow:visible;padding-top:.08em;padding-bottom:.08em}
-.hero h1 .heading-letter:hover,.hero h1 .heading-letter.letter-selected{color:var(--letter-accent)!important;-webkit-text-fill-color:currentColor}
+
 .letter-heading .heading-letter{touch-action:manipulation}
+
+/* Heading colors reset after every interaction; clicks never latch a color. */
+.letter-heading,.hero h1.letter-heading,.gal .letter-heading{--heading-base:#0a649b!important;--letter-accent:#fff!important}
+html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .letter-heading{--heading-base:#55b9f0!important;--letter-accent:#fff!important}
+.letter-heading .heading-letter{color:var(--heading-base)!important;-webkit-text-fill-color:currentColor}
+@media(hover:hover) and (pointer:fine){.letter-heading .heading-letter:hover{color:#fff!important;transform:translateY(-3px) scale(1.1);text-shadow:0 1px 12px rgba(7,81,130,.25)}}
+.letter-heading .heading-letter:active{color:#fff!important}
+@media(prefers-reduced-motion:reduce){.letter-heading .heading-letter:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1311,11 +1319,7 @@ document.querySelector('.hero').addEventListener('pointermove',function(e){if(e.
     chars.forEach(function(char){var span=document.createElement('span');span.className='heading-letter';span.textContent=char;group.appendChild(span);});content.appendChild(group);
    });heading.replaceChildren(content);
   }
-  heading.addEventListener('pointerup',function(e){
-   var letter=e.target.closest('.heading-letter');if(!letter)return;
-   letter.classList.toggle('letter-selected');
-   if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&letter.animate)letter.animate([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
-  });
+
  });
 })();
 
