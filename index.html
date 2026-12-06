@@ -330,7 +330,7 @@ section{scroll-margin-top:105px}.navlinks.open{max-height:calc(100dvh - 120px);o
 @media(prefers-reduced-motion:reduce){.text-feedback{transition:none}}
 
 
-#waterFx{z-index:0}header,main,footer{z-index:1}
+#waterFx{z-index:0}main,footer{z-index:1}header{z-index:100}
 
 /* Main title: smooth color feedback without moving or splitting the glyphs. */
 .hero h1.text-feedback{background:none;color:#0a649b;-webkit-text-fill-color:currentColor;transition:color .35s ease,text-shadow .35s ease;cursor:default}
@@ -506,7 +506,7 @@ html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(219,244,255,.48),r
     </nav>
     <div class="navright">
       <button class="pillbtn" id="themeBtn">🖥 System ▾</button>
-      <button class="pillbtn" data-nav="login">↪ Login</button>
+      <a class="pillbtn" href="#login" data-nav="login">↪ Login</a>
       <button class="btn-grad" data-nav="register">Register now</button>
     </div>
   </div>
@@ -1115,6 +1115,7 @@ document.addEventListener('click',function(e){
 document.getElementById('menuBtn').setAttribute('aria-expanded','false');
 document.getElementById('menuBtn').addEventListener('click',function(){ var open=document.getElementById('navlinks').classList.toggle('open'); this.setAttribute('aria-expanded',String(open)); });
 window.addEventListener('popstate',function(){ showView(location.hash.slice(1)||'home',true); });
+window.addEventListener('hashchange',function(){showView(location.hash.slice(1)||'home',true);});
 
 /* theme filters */
 document.querySelectorAll('.fbtn').forEach(function(b){
@@ -1310,7 +1311,7 @@ function message(error){return ({'auth/invalid-credential':'Email or password is
 async function busy(form,id,action){if(form.dataset.busy)return;form.dataset.busy='1';const buttons=Array.from(form.querySelectorAll('button'));buttons.forEach(b=>b.disabled=true);try{await action();}catch(e){note(id,message(e),true);}finally{delete form.dataset.busy;buttons.forEach(b=>b.disabled=false);}}
 function profileRef(){return doc(db,'users',auth.currentUser.uid);}
 async function loadRegistrations(){const root=$('myRegistrations');root.replaceChildren();if(!auth.currentUser)return;try{const rows=await getDocs(collection(db,'users',auth.currentUser.uid,'registrations'));if(rows.empty){root.textContent='No team registrations yet.';return;}rows.forEach(row=>{const data=row.data(),card=document.createElement('article');card.className='card';const title=document.createElement('h3'),text=document.createElement('p');title.textContent=data.details?.['rg-team']||'Team registration';text.textContent=row.id+' · '+data.track+' · '+data.status;card.append(title,text);root.append(card);});}catch(e){root.textContent=message(e);}}
-function renderAccount(user){$('accountEmail').textContent=user?.email||'Sign in to view your account.';$('accountName').textContent=user?.displayName||'Your account';$('accountStatus').textContent=user?(user.emailVerified?'Email verified. You can submit team registrations.':'Verify your email before submitting a team registration.'):'You are signed out.';$('verifyEmail').hidden=!user||user.emailVerified;$('checkEmail').hidden=!user||user.emailVerified;$('signOut').hidden=!user;document.querySelectorAll('.navright [data-nav="login"],.navright [data-nav="profile"]').forEach(b=>{b.textContent=user?'My account':'↪ Login';b.dataset.nav=user?'profile':'login';});if(user){$('rg-email').value=user.email||'';$('rg-leader').value=user.displayName||'';}}
+function renderAccount(user){$('accountEmail').textContent=user?.email||'Sign in to view your account.';$('accountName').textContent=user?.displayName||'Your account';$('accountStatus').textContent=user?(user.emailVerified?'Email verified. You can submit team registrations.':'Verify your email before submitting a team registration.'):'You are signed out.';$('verifyEmail').hidden=!user||user.emailVerified;$('checkEmail').hidden=!user||user.emailVerified;$('signOut').hidden=!user;document.querySelectorAll('.navright [data-nav="login"],.navright [data-nav="profile"]').forEach(b=>{b.textContent=user?'My account':'↪ Login';b.dataset.nav=user?'profile':'login';if(b.tagName==='A')b.href=user?'#profile':'#login';});if(user){$('rg-email').value=user.email||'';$('rg-leader').value=user.displayName||'';}}
 onAuthStateChanged(auth,async user=>{renderAccount(user);registrationId=null;if(user){try{const snapshot=await getDoc(profileRef());const data=snapshot.data();if(data){$('rg-inst').value=data.institution||'';$('rg-phone').value=data.phone||'';$('rg-team').value=data.team||'';}}catch(e){note('accountNote','Signed in. Profile details could not be loaded. Try refreshing.',true);}await loadRegistrations();}else{$('myRegistrations').replaceChildren();$('rg-email').value='';} });
 $('userLoginForm').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'loginNote',async()=>{await signInWithEmailAndPassword(auth,$('lg-email').value.trim(),$('lg-pass').value);$('lg-pass').value='';window.showView('profile');});});
 $('signupForm').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'signupNote',async()=>{const password=$('su-pass').value;if(password.length<12||!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[\W_]/.test(password)){note('signupNote','Use at least 12 characters with upper and lowercase letters, a number, and a symbol.',true);return;}const {user}=await createUserWithEmailAndPassword(auth,$('su-email').value.trim(),password);await updateProfile(user,{displayName:$('su-name').value.trim()});$('su-pass').value='';try{await setDoc(profileRef(),{name:user.displayName,email:user.email,institution:$('su-inst').value.trim(),phone:$('su-phone').value.trim(),team:$('su-team').value.trim()});}catch(e){note('accountNote','Account created. Optional profile details could not be saved.',true);}try{await sendEmailVerification(user);note('accountNote','Account created. Check your inbox for the verification email.');}catch(e){note('accountNote','Account created. Use Send verification email to verify your address.',true);}renderAccount(user);window.showView('profile');});});
