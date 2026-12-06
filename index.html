@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
+<link rel="preload" as="image" href="/assets/pratigya-logo.png">
+<script>
+/* The opening is optional: deep links and reduced-motion visitors go straight in. */
+(function(){
+ var root=document.documentElement,timer=0;
+ window.finishBrandIntro=function(){
+  clearTimeout(timer);root.classList.remove('intro-active');
+  document.querySelectorAll('[data-intro-inert]').forEach(function(e){e.inert=false;e.removeAttribute('data-intro-inert');});
+  var overlay=document.getElementById('brandIntro');if(overlay){var restore=overlay.contains(document.activeElement);overlay.setAttribute('aria-hidden','true');if(restore){var logo=document.querySelector('.logo');if(logo)logo.focus({preventScroll:true});}}
+  try{sessionStorage.setItem('pratigya-intro-seen','1');}catch(e){}
+ };
+ window.startBrandIntro=function(force){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!force&&location.hash&&location.hash!=='#home')return;
+  try{if(!force&&sessionStorage.getItem('pratigya-intro-seen'))return;}catch(e){}
+  clearTimeout(timer);root.classList.add('intro-active');
+  var overlay=document.getElementById('brandIntro');if(overlay){overlay.setAttribute('aria-hidden','false');var skip=document.getElementById('skipIntro');if(skip)skip.focus({preventScroll:true});}
+  timer=setTimeout(window.finishBrandIntro,5400);
+ };
+ window.startBrandIntro(false);
+})();
+</script>
 <title>प्रतिज्ञा 2.0 – Nepal National Tech-Fest & Exhibition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@600;800&display=swap" rel="stylesheet">
@@ -485,9 +507,42 @@ html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(219,244,255,.48),r
 .social-auth{display:grid;gap:10px;margin-bottom:22px}.social-auth button{width:100%}#accountNote,#regNote{line-height:1.6;overflow-wrap:anywhere}.auth-error{color:#b83333!important}.auth-working{opacity:.65;cursor:wait}
 
 .wrap.pagehead{padding-inline:20px}@media(max-width:520px){.wrap.pagehead{padding-inline:16px}}
+
+/* Cinematic brand opening. Only its own overlay animates; the site remains ready. */
+#brandIntro{contain:strict;display:none;position:fixed;inset:0;z-index:10000;background:#02050c;color:#dcefff;overflow:hidden;isolation:isolate;place-items:center;min-height:100svh}
+html.intro-active #brandIntro{display:grid;animation:intro-exit .85s cubic-bezier(.25,.7,.25,1) 4.4s forwards,intro-failsafe .01s 6s forwards}
+html.intro-active{overflow:hidden}
+.intro-universe{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at 48% 48%,rgba(22,82,141,.36),transparent 42%),radial-gradient(ellipse at 60% 53%,rgba(53,30,110,.2),transparent 45%);animation:intro-nebula 5.3s ease-out both}
+.intro-stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1px 1px at 10% 18%,#bfe6ff 90%,transparent),radial-gradient(1px 1px at 80% 28%,#a4cfff 90%,transparent),radial-gradient(1px 1px at 27% 65%,#def5ff 90%,transparent),radial-gradient(1px 1px at 71% 78%,#86c9ed 90%,transparent),radial-gradient(1px 1px at 52% 11%,#fff 90%,transparent),radial-gradient(1px 1px at 91% 54%,#def5ff 90%,transparent);background-size:420px 360px;animation:intro-stars 5.3s ease-out both}
+.intro-stars.far{background-size:670px 490px;transform:rotate(20deg);opacity:.25;filter:blur(.25px)}
+.intro-halo{position:absolute;width:min(82vw,760px);aspect-ratio:1;border:1px solid rgba(91,169,236,.06);border-radius:50%;box-shadow:0 0 100px rgba(34,112,177,.08),inset 0 0 100px rgba(34,112,177,.07);transform:rotateX(68deg) scale(.8);animation:intro-halo 5.3s ease-out both}
+.intro-brand{position:relative;width:min(76vw,710px);text-align:center;z-index:1}
+.intro-logo{display:block;width:100%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 0 22px rgba(116,200,255,.2));animation:intro-logo 4.4s cubic-bezier(.2,.6,.25,1) both;user-select:none}
+.intro-caption{margin:28px 0 0;color:#91b9d5;font-size:clamp(9px,1.25vw,12px);font-weight:600;letter-spacing:.32em;line-height:1.8;animation:intro-caption 4.4s ease both}
+.intro-line{width:min(160px,35vw);height:1px;background:linear-gradient(90deg,transparent,#75bce4,transparent);margin:24px auto 0;transform-origin:center;animation:intro-line 4.4s ease both}
+#skipIntro{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));border:1px solid #29445b;background:#07111dcc;color:#b4c9d9;padding:9px 16px;border-radius:99px;font-size:12px;z-index:2;animation:intro-skip .6s .6s both}
+#skipIntro:hover{background:#112b40;color:#fff;border-color:#6db4db}#skipIntro:focus-visible{outline:2px solid #bde8ff;outline-offset:5px}
+#replayIntro{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:12px;opacity:.75;padding:8px}
+@keyframes intro-logo{0%{opacity:0;transform:translateY(16px) scale(.82);filter:brightness(0) invert(1) blur(16px) drop-shadow(0 0 38px #47a6e3)}20%{opacity:.08}65%,100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(0) invert(1) blur(0) drop-shadow(0 0 22px rgba(116,200,255,.2))}}
+@keyframes intro-nebula{0%{opacity:0;transform:scale(.75)}55%,100%{opacity:1;transform:scale(1.08)}}
+@keyframes intro-stars{from{opacity:0;transform:scale(.92)}50%,to{opacity:.55;transform:scale(1.05)}}
+@keyframes intro-halo{0%{opacity:0;transform:rotateX(68deg) scale(.5)}70%,100%{opacity:1;transform:rotateX(68deg) scale(1.15)}}
+@keyframes intro-caption{0%,48%{opacity:0;transform:translateY(8px)}80%,100%{opacity:1;transform:translateY(0)}}
+@keyframes intro-line{0%,50%{opacity:0;transform:scaleX(0)}85%,100%{opacity:.8;transform:scaleX(1)}}
+@keyframes intro-skip{from{opacity:0}to{opacity:1}}
+@keyframes intro-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes intro-failsafe{to{display:none;visibility:hidden;pointer-events:none}}
+@media(max-width:520px){.intro-brand{width:86vw}.intro-caption{letter-spacing:.2em;margin-top:20px}.intro-halo{width:110vw}}
+@media(prefers-reduced-motion:reduce){html.intro-active #brandIntro{display:none}html.intro-active{overflow:auto}}
+
 </style>
 </head>
 <body>
+<div id="brandIntro" role="dialog" aria-modal="true" aria-label="Welcome to Pratigya 2.0" aria-hidden="true">
+ <div class="intro-universe" aria-hidden="true"></div><div class="intro-stars" aria-hidden="true"></div><div class="intro-stars far" aria-hidden="true"></div><div class="intro-halo" aria-hidden="true"></div>
+ <div class="intro-brand"><img class="intro-logo" id="introLogo" src="/assets/pratigya-logo.png" width="670" height="260" alt="प्रतिज्ञा 2.0" fetchpriority="high"><p class="intro-caption">NEPAL NATIONAL TECH-FEST &amp; EXHIBITION</p><div class="intro-line" aria-hidden="true"></div></div>
+ <button id="skipIntro" type="button">Skip intro →</button>
+</div>
 <div id="progress"></div>
 <canvas id="waterFx" aria-hidden="true"></canvas>
 
@@ -1030,6 +1085,7 @@ html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(219,244,255,.48),r
     </div>
     <div class="copyright">© 2026 School of Engineering, Far Western University, Nepal. All rights reserved.</div>
   </div>
+<div style="text-align:center"><button id="replayIntro" type="button">Replay opening</button></div>
 </footer>
 
 <script>
@@ -1294,6 +1350,18 @@ showView(location.hash.slice(1)||'home',true);
 })();
 
 document.addEventListener('submit',function(e){if(['signupForm','userLoginForm','regForm','fpStep1'].includes(e.target.id)&&!window.pratigyaFirebaseReady){e.preventDefault();e.stopImmediatePropagation();var id={signupForm:'signupNote',userLoginForm:'loginNote',regForm:'regNote',fpStep1:'fpDone'}[e.target.id];var box=document.getElementById(id);box.textContent='Account services are loading. Check your connection and try again.';box.classList.add('show');}},true);
+
+(function(){
+ var root=document.documentElement,overlay=document.getElementById('brandIntro'),skip=document.getElementById('skipIntro');
+ function syncIntro(){var on=root.classList.contains('intro-active');overlay.setAttribute('aria-hidden',on?'false':'true');document.querySelectorAll('header,main,footer').forEach(function(el){if(on){el.inert=true;el.setAttribute('data-intro-inert','');}else{el.inert=false;el.removeAttribute('data-intro-inert');}});if(on)skip.focus({preventScroll:true});}
+ syncIntro();new MutationObserver(syncIntro).observe(root,{attributes:true,attributeFilter:['class']});
+ skip.addEventListener('click',function(){window.finishBrandIntro();document.querySelector('.logo').focus({preventScroll:true});});
+ document.addEventListener('keydown',function(e){if(root.classList.contains('intro-active')){if(e.key==='Escape'){window.finishBrandIntro();document.querySelector('.logo').focus({preventScroll:true});}if(e.key==='Tab'){e.preventDefault();skip.focus();}}});
+ document.getElementById('introLogo').addEventListener('error',window.finishBrandIntro);
+ window.addEventListener('hashchange',function(){if(location.hash&&location.hash!=='#home')window.finishBrandIntro();});
+ document.getElementById('replayIntro').addEventListener('click',function(){window.showView('home');window.startBrandIntro(true);});
+ matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',function(e){if(e.matches)window.finishBrandIntro();});
+})();
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';

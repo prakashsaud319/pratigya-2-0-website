@@ -17,3 +17,7 @@ vercel.json includes CSP with exact hashes for both inline scripts, frame protec
 ## Checks
 
 Checked 11 pages at 320, 768, and 1440 pixels. Verified Firebase signup/sign-in, weak-password rejection, owner isolation, anonymous rejection, and unverified registration denial using disposable accounts, which were removed afterward.
+
+## Brand opening
+
+The opening uses the actual logo extracted from the supplied video. A dark starfield reveal plays once per browser session on the home page, with Skip, Escape and a footer Replay opening control. Deep links and reduced-motion settings bypass it. No audio or video autoplay is required. Run `node scripts/serve.cjs` to preview the site and logo asset locally.
