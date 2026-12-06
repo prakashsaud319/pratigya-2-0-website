@@ -259,6 +259,76 @@ html.dark .success-box{background:#0e2f22;border-color:#2c6e4e}
 .steps3 span.on{background:var(--grad);color:#fff;border-color:transparent}
 .formlink{color:var(--blue);font-weight:700}
 .center-card{max-width:540px;margin:0 auto}
+
+/* Hero glass architecture: real planes share one perspective and pointer tilt. */
+.hero-art{isolation:isolate;min-height:500px}
+.hero-bg{width:145%;max-width:760px;bottom:-20px;opacity:.52;filter:saturate(.72);mask-image:radial-gradient(ellipse at 55% 65%,#000 35%,transparent 77%)}
+html.dark .hero-bg{opacity:.24;filter:saturate(.6) hue-rotate(5deg)}
+.hero-stage{top:0;width:100%;height:450px;perspective:1000px}
+.tilt-group{transform-origin:50% 50%;--shine-x:50%;--shine-y:35%}
+.glass-plane,.glass-badge{position:absolute;left:50%;top:50%;border:1px solid rgba(85,170,204,.45);transform:translate(-50%,-50%) rotateX(57deg) rotateZ(-35deg);border-radius:28px;backface-visibility:hidden}
+.glass-plane{width:clamp(220px,29vw,345px);aspect-ratio:1;background:linear-gradient(135deg,rgba(213,246,255,.34),rgba(37,145,185,.10) 55%,rgba(80,204,215,.24));box-shadow:inset 0 0 28px rgba(153,231,250,.18),22px 28px 45px rgba(20,84,124,.09);overflow:hidden}
+.glass-plane:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--shine-x) var(--shine-y),rgba(255,255,255,.6),transparent 55%);opacity:.55}
+.glass-top{top:40%;z-index:3}
+.glass-bottom{top:55%;z-index:2;opacity:.65}
+.glass-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(95,181,209,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(95,181,209,.10) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(135deg,#000,transparent 80%)}
+.glass-badge{top:14%;width:145px;aspect-ratio:1;z-index:4;background:linear-gradient(135deg,#087ab5,#0caaa4);box-shadow:0 0 45px rgba(20,180,207,.24),12px 18px 28px rgba(8,75,110,.14);border-color:rgba(197,248,255,.6);display:grid;place-items:center;border-radius:25px}
+.glass-badge span{font-size:38px;font-weight:800;color:white;letter-spacing:-.04em}
+html.dark .glass-plane{background:linear-gradient(135deg,rgba(78,173,209,.18),rgba(13,75,106,.12) 55%,rgba(45,172,199,.24));border-color:rgba(124,210,233,.24)}
+.glass-signal{position:absolute;width:38px;height:2px;background:#58d4d9;top:36%;left:20%;box-shadow:0 0 8px #79e4ed}
+.signal-two{width:18px;top:72%;left:65%}
+.glass-orbit{position:absolute;width:4px;height:4px;background:#61cbd6;border-radius:50%;box-shadow:0 0 14px #53cddd;left:17%;top:35%;animation:hero-float 5s ease-in-out infinite}
+.orbit-two{left:85%;top:65%;animation-delay:-2.5s}
+@keyframes hero-float{50%{transform:translateY(-14px);opacity:.35}}
+.hero h1{line-height:1.3;padding-top:.16em;margin-top:16px;--text-x:50%;--text-y:50%;background-image:radial-gradient(circle 115px at var(--text-x) var(--text-y),#28bfc2 0%,#0b7ab8 52%,#0a4f86 100%);transition:filter .25s ease}
+html.dark .hero h1{background-image:radial-gradient(circle 140px at var(--text-x) var(--text-y),#ecfeff 0%,#76dce6 45%,#aadff4 100%)}
+.hero h1:hover{filter:drop-shadow(0 3px 18px rgba(28,166,190,.18))}
+h2.sec,h1.page,.card h3{transition:color .22s ease,text-shadow .22s ease}
+h2.sec:hover,h1.page:hover,.card:hover h3{color:var(--teal)}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #14a8b8;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.btn-grad,.btn-white,.pillbtn,.statpill{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.btn-grad:hover,.btn-white:hover,.pillbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,106,181,.2)}.statpill:hover{transform:translateY(-3px);border-color:var(--teal)}}
+@media(max-width:860px){.hero-art{min-height:430px;margin-top:36px}.glass-plane{width:310px}.hero-stage{height:400px}.hero-bg{width:115%;bottom:-35px}.glass-badge{width:135px}}
+@media(max-width:520px){.hero-art{min-height:350px;margin-top:28px}.hero-stage{height:330px}.glass-plane{width:250px}.glass-badge{width:110px;border-radius:20px}.glass-badge span{font-size:30px}.hero h1{font-size:clamp(44px,12vw,68px)}.hero-bg{width:135%}}
+@media(prefers-reduced-motion:reduce){#fish,#waterFx{display:none}.glass-orbit{animation:none}html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+
+html.dark .logo{color:#a5dfe9}html.dark .hero-pill span{color:#9bd6df}
+html.dark .hero-bg{opacity:.15}
+@media(max-width:520px){
+ header{padding:0 8px;top:8px}.nav{border-radius:24px;gap:4px;padding:8px}.logo{font-size:17px;gap:4px;padding:4px}.fwu{font-size:8px;padding:2px 4px}
+ .navright{gap:4px}.navright .btn-grad{display:none}.navright .pillbtn{font-size:11px;padding:7px 9px;white-space:nowrap}.menuBtn{font-size:11px;padding:6px 9px;margin-left:auto}
+ .navlinks.open{padding:8px 0;border-top:1px solid var(--line)}
+ .hero{padding-top:48px}.hero h1{font-size:clamp(44px,13vw,64px);margin-bottom:14px}.hero .sub{font-size:14px;letter-spacing:.14em}
+ .hero p.desc{font-size:15px;line-height:1.75}.hero-pill{padding:8px 10px;font-size:11px}.hero-pill span{font-size:9px;letter-spacing:.05em}
+ .hero-cta{gap:8px;margin-top:22px}.hero-cta button{font-size:12px;padding:11px 13px}.statpill{font-size:10px;padding:9px 10px;border-radius:11px}.statpill b{font-size:12px}
+}
+
+/* Content must size to its text instead of hiding layout overflow. */
+html,body{overflow-x:visible}body{position:relative;isolation:isolate}
+#waterFx{z-index:-1}#fish{width:60px;height:18px;z-index:0;opacity:0}
+header,main,footer{position:relative}header{position:sticky}main,footer{z-index:1}
+.wrap,.wrap-wide{width:100%;min-width:0}.hero-grid,.grid2,.grid3,.grid4,.grid5,.gal-grid,.count-card,.footer-grid,.form-grid{min-width:0}
+.hero-grid>*,.grid2>*,.grid3>*,.grid4>*,.grid5>*,.count-card>*,.form-grid>*{min-width:0}
+h1,h2,h3,h4,h5,p,li,label,a,button,small,span,b{overflow-wrap:anywhere}
+h1,h2,h3,h4,h5{overflow:visible;line-height:1.3}
+.dev{line-height:1.55}.hero h1{font-size:clamp(44px,7.7vw,100px);line-height:1.5;padding-block:.12em;white-space:normal}
+.hero-art{min-width:0;overflow:visible}.hero-bg{width:100%;max-width:100%;bottom:0}.hero-stage{width:100%;max-width:100%}
+.glass-plane{width:min(70%,310px)}.glass-badge{width:min(30%,130px)}.glass-orbit{animation:none}
+.card,.fcard,.note-box,.success-box,.statpill{height:auto;min-width:0}
+button,.btn-grad,.btn-white,.pillbtn{height:auto;white-space:normal;text-align:center;line-height:1.5}
+input,textarea,select{min-width:0;max-width:100%;font:inherit}select{width:100%}
+section{scroll-margin-top:105px}.navlinks.open{max-height:calc(100dvh - 120px);overflow-y:auto}
+.count-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.navlinks{display:none;width:100%;order:3;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left}.menuBtn{display:inline-flex;margin-left:auto}.nav{border-radius:26px}.navright{margin-left:0}}
+@media(max-width:760px){.count-card{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(44px,11vw,76px)}}
+@media(max-width:520px){.wrap{padding-inline:16px}.hero-grid{gap:12px}.hero-art{min-height:340px;margin-top:12px}.hero-stage{height:320px}.hero-bg{width:100%;bottom:0}.glass-plane{width:70%}.glass-badge{width:29%}.count-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:4px}.logo{font-size:15px}.navright .pillbtn{padding:6px;font-size:10px}.menuBtn{font-size:10px;padding:6px}.hero-pill{max-width:100%;flex-wrap:wrap}.hero .sub{line-height:1.6}.hero h1{font-size:clamp(38px,12vw,60px)}.card,.fcard{padding:20px}.filterbar{border-radius:20px}.statpills{gap:6px}.statpill{font-size:11px}.hero-cta{align-items:stretch}}
+/* Subtle color feedback applies to whole text runs, preserving Nepali shaping. */
+.text-feedback{transition:color .28s ease,text-shadow .28s ease}
+.text-feedback:hover,.text-feedback:active{color:var(--text-hover)!important}
+.hero h1.text-feedback:hover,.hero h1.text-feedback:active{background-image:none;color:var(--text-hover)!important;-webkit-text-fill-color:var(--text-hover);filter:none}
+@media(prefers-reduced-motion:reduce){.text-feedback{transition:none}}
+
 </style>
 </head>
 <body>
@@ -389,56 +459,12 @@ html.dark .success-box{background:#0e2f22;border-color:#2c6e4e}
        </div>
        <div class="hero-stage" aria-hidden="true">
         <div class="tilt-group" id="tiltGroup">
-         <svg class="iso-svg" viewBox="0 0 480 330">
-          <defs>
-           <clipPath id="clipUpper"><path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z"/></clipPath>
-           <clipPath id="clipLower"><path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z"/></clipPath>
-           <clipPath id="clipMid"><path d="M64 149 Q35 162 64 175 L211 241 Q240 254 269 241 L416 175 Q445 162 416 149 L269 83 Q240 70 211 83 Z"/></clipPath>
-           <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".5"/>
-            <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
-           </radialGradient>
-           <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#06294e"/>
-            <stop offset="34%" stop-color="#0a4d8c"/>
-            <stop offset="64%" stop-color="#0b78b4"/>
-            <stop offset="100%" stop-color="#07a3ae"/>
-           </linearGradient>
-           <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-          </defs>
-          <!-- soft shadows cast to the south-east -->
-          <path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z" fill="rgba(70,110,145,.32)" filter="url(#softBlur)" transform="translate(12 16)"/>
-          <path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z" fill="rgba(70,110,145,.30)" filter="url(#softBlur)" transform="translate(12 14)"/>
-          <!-- lower glass panel: more transparent -->
-          <path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z" fill="rgba(125,185,230,.34)" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>
-          <g id="gridLower" clip-path="url(#clipLower)" stroke="rgba(80,125,160,.24)" stroke-width="1"></g>
-          <!-- middle glass panel: gridded, blue-tinted -->
-          <path d="M64 149 Q35 162 64 175 L211 241 Q240 254 269 241 L416 175 Q445 162 416 149 L269 83 Q240 70 211 83 Z" fill="rgba(170,215,245,.30)" stroke="rgba(255,255,255,.85)" stroke-width="1.4"/>
-          <g id="gridMid" clip-path="url(#clipMid)" stroke="rgba(80,125,160,.28)" stroke-width="1"></g>
-          <!-- upper glass panel: raised, clearer -->
-          <path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z" fill="rgba(255,255,255,.42)" stroke="rgba(255,255,255,.96)" stroke-width="1.6"/>
-          <ellipse cx="272" cy="106" rx="98" ry="36" fill="url(#glowGrad)" clip-path="url(#clipUpper)"/>
-          <g id="gridUpper" clip-path="url(#clipUpper)" stroke="rgba(80,125,160,.20)" stroke-width="1"></g>
-          <!-- teal diagonal dash marks on the upper panel -->
-          <line x1="212" y1="160" x2="254" y2="141" stroke="#0891a0" stroke-width="3" stroke-linecap="round"/>
-          <line x1="366" y1="99" x2="392" y2="87" stroke="#0891a0" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- "2.0" badge: drawn in the SAME SVG space as the panels, mapped onto the
-               upper panel's isometric plane (local X along the top→right edge at +24°,
-               local Y along the right→bottom edge at 180°−24°) so its edges stay parallel
-               to the panel edges and it lies flat on the panel's north-east quadrant.
-               Because it lives inside the tilt group's SVG, it inherits the exact same
-               3D tilt as the panels and can never detach from the surface. -->
-          <g transform="translate(265 74) matrix(0.9135 0.4067 -0.9135 0.4067 0 0)" aria-hidden="true">
-           <rect x="-59" y="-29" width="118" height="58" rx="12" fill="rgba(10,50,80,.28)"/>
-          </g>
-          <g id="heroBadge" transform="translate(252 60) matrix(0.9135 0.4067 -0.9135 0.4067 0 0)">
-           <rect x="-59" y="-29" width="118" height="58" rx="12" fill="url(#badgeGrad)" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
-           <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#ffffff" style="font-family:'Manrope',sans-serif;letter-spacing:.01em">2.0</text>
-          </g>
-         </svg>
+         <div class="glass-plane glass-bottom"><span class="glass-grid"></span></div>
+         <div class="glass-plane glass-top"><span class="glass-grid"></span><i class="glass-signal"></i><i class="glass-signal signal-two"></i></div>
+         <div class="glass-badge"><span>2.0</span></div>
+         <div class="glass-orbit orbit-one"></div><div class="glass-orbit orbit-two"></div>
         </div>
-       </div>
-      </div>
+       </div>   </div>
     </div>
 
     <div class="count-card reveal">
@@ -799,10 +825,10 @@ html.dark .success-box{background:#0e2f22;border-color:#2c6e4e}
         <div style="height:18px"></div>
         <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Submit Registration — NPR 2,000</button>
         <div class="success-box" id="regSuccess">
-          <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Registration submitted successfully!</p>
+          <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Demo registration preview</p>
           <p style="margin:0 0 6px;color:var(--muted)">Your registration code is</p>
           <b class="code" id="regCode">PRT-2.0-000000</b>
-          <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">The committee will review your registration and payment, and update your status in your profile. Keep this code safe for all future reference.</p>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">This preview has not been sent to the committee. Registration and payment require a connected backend. Contact the organizers to register.</p>
         </div>
       </form>
       <aside class="fcard">
@@ -1018,21 +1044,25 @@ document.querySelectorAll('.faq-item > button').forEach(function(b){
 });
 
 /* navigation */
-function showView(name){
+function showView(name, fromHistory){
+ if(!document.getElementById('view-'+name)) name='home';
  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
  var el = document.getElementById('view-'+name);
  if(el) el.classList.add('active');
  document.querySelectorAll('.navlinks button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav')===name); });
  document.getElementById('navlinks').classList.remove('open');
- window.scrollTo({top:0,behavior:'smooth'});
- try{ history.replaceState(null,'','#'+name); }catch(e){}
+ document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+ window.scrollTo({top:0,behavior:'instant'});
+ try{ if(!fromHistory && location.hash !== '#'+name) history.pushState(null,'','#'+name); }catch(e){}
  bindReveals();
 }
 document.addEventListener('click',function(e){
  var t = e.target.closest('[data-nav]');
  if(t){ e.preventDefault(); var v=t.getAttribute('data-nav'); showView(v); if(v==='register' && t.getAttribute('data-track')) setRegTrack(t.getAttribute('data-track')); }
 });
-document.getElementById('menuBtn').addEventListener('click',function(){ document.getElementById('navlinks').classList.toggle('open'); });
+document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+document.getElementById('menuBtn').addEventListener('click',function(){ var open=document.getElementById('navlinks').classList.toggle('open'); this.setAttribute('aria-expanded',String(open)); });
+window.addEventListener('popstate',function(){ showView(location.hash.slice(1)||'home',true); });
 
 /* theme filters */
 document.querySelectorAll('.fbtn').forEach(function(b){
@@ -1053,13 +1083,14 @@ if(pb) pb.addEventListener('click',function(){ var n=document.getElementById('br
 /* dark / light */
 var themeBtn = document.getElementById('themeBtn');
 var modes = ['System','Light','Dark']; var mi = 0;
+try { var savedTheme=localStorage.getItem('pratigya-theme'); if(modes.includes(savedTheme)) mi=modes.indexOf(savedTheme); } catch(e) {}
 function applyTheme(){
  var m = modes[mi];
  themeBtn.textContent = (m==='System'?'🖥':m==='Light'?'☀':'🌙')+' '+m+' ▾';
  var dark = m==='Dark' || (m==='System' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
  document.documentElement.classList.toggle('dark', dark);
 }
-themeBtn.addEventListener('click',function(){ mi=(mi+1)%3; applyTheme(); });
+themeBtn.addEventListener('click',function(){ mi=(mi+1)%3; try { localStorage.setItem('pratigya-theme',modes[mi]); } catch(e) {} applyTheme(); });
 applyTheme();
 
 /* countdown: Magh 16, 2083 B.S. ≈ 29 Jan 2027, 10:00 AM NPT */
@@ -1073,33 +1104,33 @@ function tick(){
 tick(); setInterval(tick,1000);
 
 /* progress + fish + reveals */
-var fish = document.getElementById('fish'); var fx=innerWidth/2, fy=300, tx=fx, ty=fy, fAng=0, fOp=0, lastMove=0;
-document.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; lastMove=Date.now(); });
-document.addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; lastMove=Date.now(); },{passive:true});
-(function loop(){
- /* Lagging trail: a gentle lerp (0.11/frame) leaves the fish up to ~100px behind
-    after a fast cursor move, and it catches up within about a second. */
- var px=fx, py=fy;
- var dx = tx-fx, dy = ty-fy, dist = Math.sqrt(dx*dx+dy*dy);
- fx += dx*0.11; fy += dy*0.11;
- var vx = fx-px, vy = fy-py, spd = Math.sqrt(vx*vx+vy*vy);
- /* Heading comes from the direction of TRAVEL (the fish's own velocity). The
-    artwork's nose points right (0deg in local space), so rotation = travel angle
-    keeps the head leading and the forked tail trailing on every heading. The
-    heading is smoothed along the shortest arc so it never snaps or flips. */
- if(spd>0.35){
-  var target = Math.atan2(vy,vx)*180/Math.PI;
-  var diff = ((target - fAng + 540) % 360) - 180;
-  fAng += diff*0.22;
+(function(){
+ var fish=document.getElementById('fish'), media=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer:fine)');
+ var x=0,y=0,tx=0,ty=0,angle=0,opacity=0,lastMove=0,previous=0,raf=0,started=false;
+ function frame(now){
+  if(media.matches||!fine.matches||document.hidden){fish.style.opacity=0;raf=0;return;}
+  var dt=Math.min((now-previous)||16.7,40);previous=now;
+  var k=1-Math.exp(-dt/180), dx=tx-x,dy=ty-y;
+  x+=dx*k;y+=dy*k;
+  var distance=Math.hypot(dx,dy);
+  if(distance>1){var target=Math.atan2(dy,dx)*180/Math.PI;angle+=((target-angle+540)%360-180)*(1-Math.exp(-dt/130));}
+  var wanted=now-lastMove<450?.32:0;
+  opacity+=(wanted-opacity)*(1-Math.exp(-dt/140));
+  fish.style.opacity=opacity.toFixed(3);
+  fish.style.transform='translate3d('+(x-30)+'px,'+(y-9)+'px,0) rotate('+angle+'deg)';
+  if(wanted||opacity>.008||distance>.5)raf=requestAnimationFrame(frame);else{raf=0;fish.style.opacity=0;}
  }
- /* Motion-only effect: visible while the cursor is moving, fading out and
-    disappearing once the cursor rests for a moment; fades back in on movement. */
- var want = (Date.now()-lastMove < 350) ? 0.85 : 0;
- fOp += (want-fOp)*0.07;
- if(fOp<0.01 && want===0) fOp=0;
- fish.style.opacity = fOp.toFixed(3);
- fish.style.transform = 'translate('+(fx-42)+'px,'+(fy-12)+'px) rotate('+fAng.toFixed(2)+'deg)';
- requestAnimationFrame(loop);
+ document.addEventListener('pointermove',function(e){
+  if(media.matches||!fine.matches||e.pointerType==='touch')return;
+  tx=e.clientX;ty=e.clientY;if(!started){x=tx;y=ty;started=true;}
+  lastMove=performance.now();if(!raf){previous=lastMove;raf=requestAnimationFrame(frame);}
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',function(){lastMove=0;});
+ document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(raf);raf=0;fish.style.opacity=0;started=false;}});
+})();
+(function(){var title=document.querySelector('.hero h1');
+ title.addEventListener('pointermove',function(e){var r=title.getBoundingClientRect();title.style.setProperty('--text-x',(e.clientX-r.left)+'px');title.style.setProperty('--text-y',(e.clientY-r.top)+'px');});
+ title.addEventListener('pointerleave',function(){title.style.removeProperty('--text-x');title.style.removeProperty('--text-y');});
 })();
 window.addEventListener('scroll',function(){
  var h = document.documentElement;
@@ -1117,7 +1148,7 @@ bindReveals();
 /* register track tabs + submit */
 function setRegTrack(name){
  document.querySelectorAll('.rtab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-rtab')===name); });
- document.querySelectorAll('.rsec').forEach(function(s){ s.style.display = s.getAttribute('data-rsec')===name ? '' : 'none'; });
+ document.querySelectorAll('.rsec').forEach(function(s){ var active=s.getAttribute('data-rsec')===name; s.style.display=active?'':'none'; s.querySelectorAll('input,select,textarea').forEach(function(input){ input.disabled=!active; var label=input.id && document.querySelector('label[for="'+input.id+'"]'); input.required=!!(label && label.textContent.includes('*')); }); });
 }
 document.querySelectorAll('.rtab').forEach(function(b){ b.addEventListener('click',function(){ setRegTrack(b.getAttribute('data-rtab')); }); });
 document.getElementById('regForm').addEventListener('submit',function(e){
@@ -1169,25 +1200,6 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
  document.getElementById('fpDone').classList.add('show');
 });
 
-/* hero isometric stack: faint grid lines on both glass panels */
-(function(){
- var NS='http://www.w3.org/2000/svg';
- function grid(id,cy){
-  var g=document.getElementById(id); if(!g) return;
-  [-91,-65,-39,-13,13,39,65,91].forEach(function(o){
-   var a=document.createElementNS(NS,'line');
-   a.setAttribute('x1','20'); a.setAttribute('y1',(cy+98.8+o).toFixed(1));
-   a.setAttribute('x2','460'); a.setAttribute('y2',(cy-98.8+o).toFixed(1));
-   g.appendChild(a);
-   var b=document.createElementNS(NS,'line');
-   b.setAttribute('x1','20'); b.setAttribute('y1',(cy-98.8+o).toFixed(1));
-   b.setAttribute('x2','460'); b.setAttribute('y2',(cy+98.8+o).toFixed(1));
-   g.appendChild(b);
-  });
- }
- grid('gridUpper',118); grid('gridMid',162); grid('gridLower',205);
-})();
-
 /* hero cursor tilt: the glass stack leans TOWARD the cursor on both axes.
    Driven by pointer movement over the whole hero section. Tracking is fast
    (lerp 0.26/frame) so the panels answer the mouse immediately; only the
@@ -1210,10 +1222,10 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
  if(!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  var hero=art.closest('.hero') || art.parentNode;
- var MAX_Y=5, MAX_X=4;
+ var MAX_Y=4, MAX_X=3;
  var tRX=0,tRY=0,cRX=0,cRY=0,inside=false,raf=null;
  function loop(){
-  var k = inside ? 0.26 : 0.08;
+  var k = inside ? 0.075 : 0.06;
   cRX+=(tRX-cRX)*k; cRY+=(tRY-cRY)*k;
   if(Math.abs(tRX-cRX)<=0.02 && Math.abs(tRY-cRY)<=0.02){
    cRX=tRX; cRY=tRY;
@@ -1225,7 +1237,7 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
  }
  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
  hero.addEventListener('pointermove',function(e){
-  var r=hero.getBoundingClientRect();
+  var r=art.getBoundingClientRect();
   if(!r.width||!r.height) return;
   var nx=((e.clientX-r.left)/r.width-0.5)*2;
   var ny=((e.clientY-r.top)/r.height-0.5)*2;
@@ -1276,7 +1288,7 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
  function spawn(x,y,big){
   ripples.push({x:x,y:y,t0:performance.now(),
    dur: big?1700:(1250+Math.random()*450),
-   maxR: big?130:(92+Math.random()*36),
+   maxR: big?95:(55+Math.random()*25),
    s: inHero(x,y)?1:0.72});
   if(ripples.length>42) ripples.splice(0,ripples.length-42);
   kick();
@@ -1286,7 +1298,7 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
   if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;
   mx=e.clientX; my=e.clientY;
   var now=performance.now(); lastMoveT=now;
-  if(now-lastSpawn>=75){ lastSpawn=now; spawn(mx,my,false); }
+  if(now-lastSpawn>=135){ lastSpawn=now; spawn(mx,my,false); }
   kick();
  },{passive:true});
  document.addEventListener('pointerdown',function(e){
@@ -1300,7 +1312,7 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
      a pale-cyan shimmer ~260px across, fading away at rest */
   gx+=(mx-gx)*0.09; gy+=(my-gy)*0.09;
   var idle=now-lastMoveT>600;
-  var wantGlow=idle?0:0.13;
+  var wantGlow=idle?0:0.035;
   glowA+=(wantGlow-glowA)*0.06;
   if(glowA>0.005){
    var R=260;
@@ -1317,14 +1329,16 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
    var r=ripples[i], p=(now-r.t0)/r.dur;
    var ease=1-Math.pow(1-p,3);
    var rad=10+(r.maxR-10)*ease;
-   var a=(1-p)*0.42*r.s;
-   ctx.beginPath(); ctx.arc(r.x,r.y,rad,0,6.2832);
-   ctx.strokeStyle='rgba(150,220,250,'+a.toFixed(3)+')';
-   ctx.lineWidth=1.6; ctx.stroke();
-   ctx.beginPath(); ctx.arc(r.x,r.y,rad*0.62,0,6.2832);
+   var a=Math.pow(1-p,2)*0.16*r.s;
+   var dark=document.documentElement.classList.contains('dark');
+   ctx.beginPath(); ctx.ellipse(r.x,r.y,rad,rad*.52,0,0,Math.PI*2);
+   ctx.strokeStyle=(dark?'rgba(135,230,245,':'rgba(12,132,173,')+a.toFixed(3)+')';
+   ctx.lineWidth=0.8; ctx.stroke();
+   ctx.beginPath(); ctx.ellipse(r.x,r.y,rad*.72,rad*.37,0,0,Math.PI*2);
    ctx.strokeStyle='rgba(255,255,255,'+(a*0.75).toFixed(3)+')';
-   ctx.lineWidth=1.1; ctx.stroke();
+   ctx.lineWidth=0.6; ctx.stroke();
   }
+  if(document.hidden){running=false;ctx.clearRect(0,0,W,H);ripples=[];return;}
   if(ripples.length||glowA>0.005){ requestAnimationFrame(frame); }
   else { running=false; ctx.clearRect(0,0,W,H); }
  }
@@ -1332,6 +1346,21 @@ document.getElementById('fpStep3').addEventListener('submit',function(e){
 
 var start = (location.hash||'').replace('#','');
 if(['competitions','programme','gallery','sponsors','about','register','login','signup','forgot'].indexOf(start)>=0) showView(start);
+
+function prepareTextFeedback(){
+ document.querySelectorAll('h1,h2,h3,h4,h5,p,li,label,a,button,small,span,b').forEach(function(el){
+  if(el.closest('[aria-hidden="true"],svg')||!el.textContent.trim())return;
+  var rgb=getComputedStyle(el).color.match(/[\d.]+/g)||[];
+  var pale=rgb.length>=3 && (+rgb[0]+ +rgb[1]+ +rgb[2])/3>190;
+  var dark=document.documentElement.classList.contains('dark');
+  el.classList.add('text-feedback');
+  el.style.setProperty('--text-hover',pale?'#299bd7':dark?'#f0fbff':'#0869b0');
+ });
+}
+prepareTextFeedback();
+new MutationObserver(prepareTextFeedback).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+setRegTrack('exhibition');
+showView(location.hash.slice(1)||'home',true);
 </script>
 </body>
 </html>
