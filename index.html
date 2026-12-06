@@ -450,6 +450,12 @@ html.dark .hero h1.letter-heading{--heading-base:#b9eafa!important;--letter-acce
 
 
 .gal .letter-heading{--heading-base:#fff!important;--letter-accent:#7dd3fc}
+
+/* Portfolio interaction: direct letter hover and persistent click selection. */
+.letter-heading .heading-letter{transform:none;text-shadow:none;transition:transform .2s ease,color .2s ease;text-rendering:optimizeLegibility;color:var(--heading-base)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.letter-heading .heading-letter:hover{transform:translateY(-3px) scale(1.1);color:var(--letter-accent)!important}}
+.letter-heading .heading-letter.letter-selected{color:var(--letter-accent)!important}
+.letter-heading .heading-letter:active{color:var(--letter-accent)!important}
 </style>
 </head>
 <body>
@@ -1302,16 +1308,15 @@ document.querySelector('.hero').addEventListener('pointermove',function(e){if(e.
     chars.forEach(function(char){var span=document.createElement('span');span.className='heading-letter';span.textContent=char;group.appendChild(span);});content.appendChild(group);
    });heading.replaceChildren(content);
   }
-  var letters=Array.from(heading.querySelectorAll('.heading-letter')),pending=0,clearTimer=0,point=null;
-  function reset(){cancelAnimationFrame(pending);pending=0;heading.style.removeProperty('--letter-x');heading.style.removeProperty('--letter-y');letters.forEach(function(l){l.style.removeProperty('--letter-power');});}
-  function paint(){pending=0;if(!point)return;var r=heading.getBoundingClientRect();
-   heading.style.setProperty('--letter-x',(point.x-r.left)+'px');heading.style.setProperty('--letter-y',(point.y-r.top)+'px');
-   letters.forEach(function(l){var b=l.getBoundingClientRect(),d=Math.hypot(point.x-b.left-b.width/2,point.y-b.top-b.height/2),power=Math.max(0,1-d/65);l.style.setProperty('--letter-power',power.toFixed(3));});
+  if(shaped){
+   heading.addEventListener('pointermove',function(e){var r=heading.getBoundingClientRect();heading.style.setProperty('--letter-x',(e.clientX-r.left)+'px');heading.style.setProperty('--letter-y',(e.clientY-r.top)+'px');},{passive:true});
+   heading.addEventListener('pointerleave',function(){heading.style.removeProperty('--letter-x');heading.style.removeProperty('--letter-y');});
   }
-  function update(e){clearTimeout(clearTimer);point={x:e.clientX,y:e.clientY};if(!pending)pending=requestAnimationFrame(paint);}
-  heading.addEventListener('pointermove',update,{passive:true});heading.addEventListener('pointerdown',update,{passive:true});
-  heading.addEventListener('pointerleave',reset);heading.addEventListener('pointercancel',reset);
-  heading.addEventListener('pointerup',function(e){if(e.pointerType==='touch')clearTimer=setTimeout(reset,650);});
+  heading.addEventListener('pointerup',function(e){
+   var letter=e.target.closest('.heading-letter');if(!letter)return;
+   letter.classList.toggle('letter-selected');
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&letter.animate)letter.animate([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
+  });
  });
 })();
 
