@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com 'sha256-ZzvbaEz4gnMgxfbEvak8uaifvmPpbvCXJ55e3HpbbyU=' 'sha256-n2dRytIGkjFJYR3Vlm2+QBHtdeck3S+QxUtDsYel7wI=' 'sha256-Mgpvr0mckvkHKLwmF691ukKBU/Ic1fEMtovpIhpgICA='           ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com 'sha256-N9bgD+3VJ3VrdSiiZ2NJ15G5uFtXY/YlCp/XZoQLQaU=' 'sha256-n2dRytIGkjFJYR3Vlm2+QBHtdeck3S+QxUtDsYel7wI=' 'sha256-Mgpvr0mckvkHKLwmF691ukKBU/Ic1fEMtovpIhpgICA='              ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",

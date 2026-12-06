@@ -7,22 +7,21 @@
 <link rel="icon" href="data:,"/>
 <link rel="preload" as="image" href="/assets/pratigya-logo.png">
 <script>
-/* The opening is optional: deep links and reduced-motion visitors go straight in. */
+/* A cinematic opening precedes every fresh home-page visit. Deep links remain direct. */
 (function(){
- var root=document.documentElement,timer=0;
+ var root=document.documentElement,timer=0,revealTimer=0;
  window.finishBrandIntro=function(){
-  clearTimeout(timer);root.classList.remove('intro-active');
+  clearTimeout(timer);clearTimeout(revealTimer);root.classList.remove('intro-active','intro-revealing');
   document.querySelectorAll('[data-intro-inert]').forEach(function(e){e.inert=false;e.removeAttribute('data-intro-inert');});
   var overlay=document.getElementById('brandIntro');if(overlay){var restore=overlay.contains(document.activeElement);overlay.setAttribute('aria-hidden','true');if(restore){var logo=document.querySelector('.logo');if(logo)logo.focus({preventScroll:true});}}
-  try{sessionStorage.setItem('pratigya-intro-seen','1');}catch(e){}
  };
  window.startBrandIntro=function(force){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   if(!force&&location.hash&&location.hash!=='#home')return;
-  try{if(!force&&sessionStorage.getItem('pratigya-intro-seen'))return;}catch(e){}
-  clearTimeout(timer);root.classList.add('intro-active');
+  clearTimeout(timer);clearTimeout(revealTimer);root.classList.remove('intro-revealing');root.classList.add('intro-active');
   var overlay=document.getElementById('brandIntro');if(overlay){overlay.setAttribute('aria-hidden','false');var skip=document.getElementById('skipIntro');if(skip)skip.focus({preventScroll:true});}
-  timer=setTimeout(window.finishBrandIntro,5400);
+  revealTimer=setTimeout(function(){root.classList.add('intro-revealing');},4800);
+  timer=setTimeout(window.finishBrandIntro,6200);
  };
  window.startBrandIntro(false);
 })();
@@ -510,16 +509,16 @@ html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(219,244,255,.48),r
 
 /* Cinematic brand opening. Only its own overlay animates; the site remains ready. */
 #brandIntro{contain:strict;display:none;position:fixed;inset:0;z-index:10000;background:#02050c;color:#dcefff;overflow:hidden;isolation:isolate;place-items:center;min-height:100svh}
-html.intro-active #brandIntro{display:grid;animation:intro-exit .85s cubic-bezier(.25,.7,.25,1) 4.4s forwards,intro-failsafe .01s 6s forwards}
+html.intro-active #brandIntro{display:grid;animation:intro-exit .95s cubic-bezier(.25,.7,.25,1) 4.9s forwards,intro-failsafe .01s 7s forwards}
 html.intro-active{overflow:hidden}
 .intro-universe{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at 48% 48%,rgba(22,82,141,.36),transparent 42%),radial-gradient(ellipse at 60% 53%,rgba(53,30,110,.2),transparent 45%);animation:intro-nebula 5.3s ease-out both}
 .intro-stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1px 1px at 10% 18%,#bfe6ff 90%,transparent),radial-gradient(1px 1px at 80% 28%,#a4cfff 90%,transparent),radial-gradient(1px 1px at 27% 65%,#def5ff 90%,transparent),radial-gradient(1px 1px at 71% 78%,#86c9ed 90%,transparent),radial-gradient(1px 1px at 52% 11%,#fff 90%,transparent),radial-gradient(1px 1px at 91% 54%,#def5ff 90%,transparent);background-size:420px 360px;animation:intro-stars 5.3s ease-out both}
 .intro-stars.far{background-size:670px 490px;transform:rotate(20deg);opacity:.25;filter:blur(.25px)}
 .intro-halo{position:absolute;width:min(82vw,760px);aspect-ratio:1;border:1px solid rgba(91,169,236,.06);border-radius:50%;box-shadow:0 0 100px rgba(34,112,177,.08),inset 0 0 100px rgba(34,112,177,.07);transform:rotateX(68deg) scale(.8);animation:intro-halo 5.3s ease-out both}
 .intro-brand{position:relative;width:min(76vw,710px);text-align:center;z-index:1}
-.intro-logo{display:block;width:100%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 0 22px rgba(116,200,255,.2));animation:intro-logo 4.4s cubic-bezier(.2,.6,.25,1) both;user-select:none}
-.intro-caption{margin:28px 0 0;color:#91b9d5;font-size:clamp(9px,1.25vw,12px);font-weight:600;letter-spacing:.32em;line-height:1.8;animation:intro-caption 4.4s ease both}
-.intro-line{width:min(160px,35vw);height:1px;background:linear-gradient(90deg,transparent,#75bce4,transparent);margin:24px auto 0;transform-origin:center;animation:intro-line 4.4s ease both}
+.intro-logo{display:block;width:100%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 0 22px rgba(116,200,255,.2));animation:intro-logo 4.8s cubic-bezier(.2,.6,.25,1) both;user-select:none}
+.intro-caption{margin:28px 0 0;color:#91b9d5;font-size:clamp(9px,1.25vw,12px);font-weight:600;letter-spacing:.32em;line-height:1.8;animation:intro-caption 4.8s ease both}
+.intro-line{width:min(160px,35vw);height:1px;background:linear-gradient(90deg,transparent,#75bce4,transparent);margin:24px auto 0;transform-origin:center;animation:intro-line 4.8s ease both}
 #skipIntro{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));border:1px solid #29445b;background:#07111dcc;color:#b4c9d9;padding:9px 16px;border-radius:99px;font-size:12px;z-index:2;animation:intro-skip .6s .6s both}
 #skipIntro:hover{background:#112b40;color:#fff;border-color:#6db4db}#skipIntro:focus-visible{outline:2px solid #bde8ff;outline-offset:5px}
 #replayIntro{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:12px;opacity:.75;padding:8px}
@@ -535,6 +534,12 @@ html.intro-active{overflow:hidden}
 @media(max-width:520px){.intro-brand{width:86vw}.intro-caption{letter-spacing:.2em;margin-top:20px}.intro-halo{width:110vw}}
 @media(prefers-reduced-motion:reduce){html.intro-active #brandIntro{display:none}html.intro-active{overflow:auto}}
 
+
+/* Keep the homepage completely out of view until the film-title reveal finishes. */
+body>header,body>main,body>footer{transition:opacity .95s ease}
+html.intro-active:not(.intro-revealing) body>header,html.intro-active:not(.intro-revealing) body>main,html.intro-active:not(.intro-revealing) body>footer{opacity:0;visibility:hidden}
+html.intro-active.intro-revealing body>header,html.intro-active.intro-revealing body>main,html.intro-active.intro-revealing body>footer{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){body>header,body>main,body>footer{transition:none}}
 </style>
 </head>
 <body>
