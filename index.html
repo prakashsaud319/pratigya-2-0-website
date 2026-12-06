@@ -471,6 +471,20 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
 @media(hover:hover) and (pointer:fine){.letter-heading .heading-letter:hover{color:#fff!important;transform:translateY(-3px) scale(1.1);text-shadow:0 1px 12px rgba(7,81,130,.25)}}
 .letter-heading .heading-letter:active{color:#fff!important}
 @media(prefers-reduced-motion:reduce){.letter-heading .heading-letter:hover{transform:none}}
+
+/* Blue-white glass, with slow full-spectrum light on the top tile. */
+.iso-stack{transition:none;will-change:transform}
+.iso-layer-1,html.dark .iso-layer-1{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(92,181,238,.32) 48%,rgba(222,245,255,.63));border-color:rgba(185,227,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 32px rgba(45,139,225,.16),0 16px 36px rgba(15,75,122,.15)}
+.iso-layer-2,html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(229,247,255,.72),rgba(64,153,232,.35) 48%,rgba(255,255,255,.7));border-color:rgba(230,250,255,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 30px rgba(94,178,244,.2),0 18px 42px rgba(15,75,122,.17)}
+html.dark .iso-layer-1{background:linear-gradient(135deg,rgba(231,246,255,.36),rgba(39,120,207,.3),rgba(180,223,255,.42))}
+html.dark .iso-layer-2{background:linear-gradient(140deg,rgba(219,244,255,.48),rgba(41,133,218,.3),rgba(237,250,255,.43))}
+.iso-layer-3,html.dark .iso-layer-3{background:linear-gradient(135deg,#075da8,#168fce 48%,#3a65da);animation:lift-layer 7s ease-in-out infinite,rgb-tile 36s linear infinite;animation-delay:-3s,0s;box-shadow:0 0 40px rgba(50,148,235,.26),inset 0 1px 0 rgba(255,255,255,.65)}
+@keyframes rgb-tile{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.iso-stack{will-change:auto}.iso-layer-3,html.dark .iso-layer-3{animation:none;filter:none}}
+
+.social-auth{display:grid;gap:10px;margin-bottom:22px}.social-auth button{width:100%}#accountNote,#regNote{line-height:1.6;overflow-wrap:anywhere}.auth-error{color:#b83333!important}.auth-working{opacity:.65;cursor:wait}
+
+.wrap.pagehead{padding-inline:20px}@media(max-width:520px){.wrap.pagehead{padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -832,7 +846,7 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
     </div>
     <div style="height:26px"></div>
     <div class="reg-grid">
-      <form class="fcard" id="regForm" novalidate>
+      <form class="fcard" id="regForm"><p class="note-box">Sign in and verify your email before submitting a team registration.</p><div id="regNote" role="status" aria-live="polite"></div>
         <div class="rtabs" role="tablist" aria-label="Competition track">
           <button type="button" class="rtab active" data-rtab="exhibition">Exhibition</button>
           <button type="button" class="rtab" data-rtab="ideaverse">Idea-verse 2026</button>
@@ -864,13 +878,13 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
         </div>
 
         <div class="fgroup">Team details</div>
-        <div class="field"><label for="rg-team">Team name *</label><input id="rg-team" type="text" placeholder="e.g. Team Innovators" required></div>
+        <div class="field"><label for="rg-team">Team name *</label><input id="rg-team" maxlength="120" type="text" placeholder="e.g. Team Innovators" required></div>
         <div class="field"><label for="rg-size">Team size *</label><select id="rg-size"><option>3 members</option><option>4 members</option><option>5 members</option></select></div>
         <div class="field"><label for="rg-inst">Institution / college *</label><input id="rg-inst" type="text" placeholder="e.g. Far Western University" required></div>
 
         <div class="fgroup">Team leader</div>
         <div class="field"><label for="rg-leader">Leader name *</label><input id="rg-leader" type="text" placeholder="e.g. Aarav Bist" required></div>
-        <div class="field"><label for="rg-email">Leader email *</label><input id="rg-email" type="email" placeholder="leader@example.com" required></div>
+        <div class="field"><label for="rg-email">Leader email *</label><input id="rg-email" readonly type="email" placeholder="leader@example.com" required></div>
         <div class="field"><label for="rg-phone">Leader phone *</label><input id="rg-phone" type="tel" placeholder="98XXXXXXXX" required></div>
 
         <div class="fgroup">Team members</div>
@@ -882,10 +896,10 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
         <div style="height:18px"></div>
         <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Submit Registration — NPR 2,000</button>
         <div class="success-box" id="regSuccess">
-          <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Demo registration preview</p>
+          <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Registration submitted</p>
           <p style="margin:0 0 6px;color:var(--muted)">Your registration code is</p>
           <b class="code" id="regCode">PRT-2.0-000000</b>
-          <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">This preview has not been sent to the committee. Registration and payment require a connected backend. Contact the organizers to register.</p>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">Saved securely to your account. Status: pending committee review. Payment has not been verified.</p>
         </div>
       </form>
       <aside class="fcard">
@@ -915,25 +929,16 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
   </div>
   <section style="padding-top:36px"><div class="wrap">
     <div class="fcard center-card">
-      <div class="fgroup" style="margin-top:0">Select login role</div>
-      <div class="rtabs" role="tablist" aria-label="Login role">
-        <button type="button" class="ltab active" data-ltab="user">User</button>
-        <button type="button" class="ltab" data-ltab="admin">Admin</button>
-      </div>
-      <form id="userLoginForm" novalidate>
+
+      <div class="social-auth" aria-label="Other sign-in options"><button type="button" class="btn-white" data-provider="google">Continue with Google</button></div><form id="userLoginForm">
         <div class="field"><label for="lg-email">Email address *</label><input id="lg-email" type="email" placeholder="example@gmail.com" required></div>
-        <div class="field"><label for="lg-pass">Password *</label><input id="lg-pass" type="password" placeholder="Enter your password" required></div>
+        <div class="field"><label for="lg-pass">Password *</label><input id="lg-pass" autocomplete="current-password" type="password" placeholder="Enter your password" required></div>
         <p style="margin:4px 0 16px;text-align:right"><a class="formlink" href="#" data-nav="forgot">Forgot password?</a></p>
         <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Login</button>
         <p style="margin:16px 0 0;text-align:center;color:var(--muted);font-size:14.5px">Don't have an account? <a class="formlink" href="#" data-nav="signup">Create an account</a></p>
       </form>
-      <form id="adminLoginForm" style="display:none" novalidate>
-        <div class="note-box" style="margin-bottom:16px">Committee Admin access is login-only. Enter your authorized admin email and password to proceed straight to the Admin Dashboard.</div>
-        <div class="field"><label for="ad-email">Admin email address *</label><input id="ad-email" type="email" placeholder="admin@example.com" required></div>
-        <div class="field"><label for="ad-pass">Admin password *</label><input id="ad-pass" type="password" placeholder="Enter your password" required></div>
-        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Login to Admin Dashboard</button>
-      </form>
-      <div class="success-box" id="loginNote"><p style="margin:0;color:var(--muted);line-height:1.6">The participant portal is not connected in this replica, so sign-in can't be completed here. On the live site this continues to your profile or the Admin Dashboard.</p></div>
+      
+      <div class="success-box" id="loginNote" role="status" aria-live="polite"></div>
     </div>
   </div></section>
 </main>
@@ -948,23 +953,24 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
     <p class="lead">Create a participant account to save your profile details once, auto-fill competition forms, and track approval status from your profile.</p>
   </div>
   <section style="padding-top:36px"><div class="wrap">
-    <form class="fcard center-card" id="signupForm" novalidate>
+    <form class="fcard center-card" id="signupForm"><div class="social-auth" aria-label="Other sign-in options"><button type="button" class="btn-white" data-provider="google">Continue with Google</button></div>
       <div class="fgroup">Account details</div>
-      <div class="field"><label for="su-name">Full name *</label><input id="su-name" type="text" placeholder="e.g. Aarav Bist" required></div>
+      <div class="field"><label for="su-name">Full name *</label><input id="su-name" maxlength="120" type="text" placeholder="e.g. Aarav Bist" required></div>
       <div class="field"><label for="su-email">Email address *</label><input id="su-email" type="email" placeholder="example@gmail.com" required></div>
-      <div class="field"><label for="su-pass">Password *</label><input id="su-pass" type="password" placeholder="Create a strong password (min 6 characters)" required minlength="6"></div>
+      <div class="field"><label for="su-pass">Password *</label><input id="su-pass" autocomplete="new-password" type="password" placeholder="12+ characters: A–Z, a–z, number and symbol" required minlength="12"></div>
       <div class="fgroup">Profile defaults (optional)</div>
       <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px">Save these now or update anytime inside your profile to auto-fill team forms.</p>
-      <div class="field"><label for="su-inst">Institution / college</label><input id="su-inst" type="text" placeholder="e.g. Far Western University"></div>
-      <div class="field"><label for="su-phone">Phone number</label><input id="su-phone" type="tel" placeholder="98XXXXXXXX"></div>
-      <div class="field"><label for="su-team">Default team name</label><input id="su-team" type="text" placeholder="e.g. Team Innovators"></div>
+      <div class="field"><label for="su-inst">Institution / college</label><input id="su-inst" maxlength="200" type="text" placeholder="e.g. Far Western University"></div>
+      <div class="field"><label for="su-phone">Phone number</label><input id="su-phone" maxlength="40" type="tel" placeholder="98XXXXXXXX"></div>
+      <div class="field"><label for="su-team">Default team name</label><input id="su-team" maxlength="120" type="text" placeholder="e.g. Team Innovators"></div>
       <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Create Account</button>
       <p style="margin:16px 0 0;text-align:center;color:var(--muted);font-size:14.5px">Already have an account? <a class="formlink" href="#" data-nav="login">Login to your account</a></p>
-      <div class="success-box" id="signupNote"><p style="margin:0;color:var(--muted);line-height:1.6">Accounts are not connected in this replica, so your account can't be created here. On the live site this creates your participant account and continues to your profile.</p></div>
+      <div class="success-box" id="signupNote" role="status" aria-live="polite"></div>
     </form>
   </div></section>
 </main>
 
+<main class="view" id="view-profile"><div class="wrap pagehead"><div class="eyebrow">Participant account</div><h1 class="page">My Account</h1><p id="accountEmail" class="lead"></p></div><section><div class="wrap"><div class="card"><h2 id="accountName">Your account</h2><p id="accountStatus"></p><div class="hero-cta"><button class="btn-white" id="verifyEmail" type="button">Send verification email</button><button class="btn-grad" id="checkEmail" type="button">Check verification</button><button class="btn-white" id="signOut" type="button">Sign out</button><button class="btn-grad" data-nav="register">Register a team</button></div><p id="accountNote" role="status" aria-live="polite"></p></div><h2 class="sec">My Registrations</h2><div id="myRegistrations" class="grid2"></div></div></section></main>
 <!-- ============ FORGOT PASSWORD ============ -->
 <main class="view" id="view-forgot">
   <div class="wrap pagehead">
@@ -972,30 +978,19 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
     <div style="height:26px"></div><div class="dash"></div>
     <div class="eyebrow teal">Account Recovery</div>
     <h1 class="page">Reset Your Password</h1>
-    <p class="lead">We will email a 6-digit verification code to confirm your account before allowing a password reset.</p>
+    <p class="lead">Request a secure password reset link delivered to your email.</p>
   </div>
   <section style="padding-top:36px"><div class="wrap">
     <div class="fcard center-card">
-      <div class="steps3" id="fpSteps"><span class="on" data-fpstep="1">1. Email</span><span data-fpstep="2">2. 6-Digit Code</span><span data-fpstep="3">3. New Password</span></div>
-      <form id="fpStep1" novalidate>
-        <div class="field"><label for="fp-email">Account email address *</label><input id="fp-email" type="email" placeholder="example@gmail.com" required><div class="help">We will send a 6-digit reset verification code directly to this email inbox.</div></div>
-        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Send 6-Digit Verification Code</button>
+      
+      <form id="fpStep1">
+        <div class="field"><label for="fp-email">Account email address *</label><input id="fp-email" type="email" placeholder="example@gmail.com" required><div class="help">Use the secure link in your email to choose a new password.</div></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Send password reset link</button>
         <p style="margin:16px 0 0;text-align:center"><a class="formlink" href="#" data-nav="login">Back to Login</a></p>
       </form>
-      <form id="fpStep2" style="display:none" novalidate>
-        <div class="field"><label for="fp-code">6-digit verification code *</label><input id="fp-code" type="text" inputmode="numeric" maxlength="6" placeholder="Enter the 6-digit code" required><div class="help">Enter the code sent to your email inbox. In this replica any 6-digit code continues to the next step.</div></div>
-        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Verify Code</button>
-        <p style="margin:16px 0 0;text-align:center"><a class="formlink" href="#" data-nav="login">Back to Login</a></p>
-      </form>
-      <form id="fpStep3" style="display:none" novalidate>
-        <div class="field"><label for="fp-new">New password *</label><input id="fp-new" type="password" placeholder="Create a strong password (min 6 characters)" required minlength="6"></div>
-        <div class="field"><label for="fp-confirm">Confirm new password *</label><input id="fp-confirm" type="password" placeholder="Re-enter your new password" required></div>
-        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Reset Password</button>
-      </form>
-      <div class="success-box" id="fpDone">
-        <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Password reset complete</p>
-        <p style="margin:0;color:var(--muted);line-height:1.6">Your password has been reset in this replica walkthrough. <a class="formlink" href="#" data-nav="login">Back to Login</a> to sign in.</p>
-      </div>
+      
+      
+      <div class="success-box" id="fpDone" role="status" aria-live="polite"></div>
     </div>
   </div></section>
 </main>
@@ -1019,7 +1014,7 @@ html.dark .letter-heading,html.dark .hero h1.letter-heading,html.dark .gal .lett
       </div>
       <div><h4>Participant Portal</h4>
         <a href="#" data-nav="login">Participant Login / Sign Up</a>
-        <a href="#" data-nav="login">My Profile &amp; Status</a>
+        <a href="#" data-nav="profile">My Profile &amp; Status</a>
         <a href="#" data-nav="about">School of Engineering &amp; FAQs</a>
         <a href="https://fwu.edu.np" target="_blank" rel="noopener">Far Western University</a>
       </div>
@@ -1181,55 +1176,6 @@ function setRegTrack(name){
  document.querySelectorAll('.rsec').forEach(function(s){ var active=s.getAttribute('data-rsec')===name; s.style.display=active?'':'none'; s.querySelectorAll('input,select,textarea').forEach(function(input){ input.disabled=!active; var label=input.id && document.querySelector('label[for="'+input.id+'"]'); input.required=!!(label && label.textContent.includes('*')); }); });
 }
 document.querySelectorAll('.rtab').forEach(function(b){ b.addEventListener('click',function(){ setRegTrack(b.getAttribute('data-rtab')); }); });
-document.getElementById('regForm').addEventListener('submit',function(e){
- e.preventDefault();
- var code = 'PRT-2.0-' + Math.floor(100000 + Math.random()*900000);
- document.getElementById('regCode').textContent = code;
- var box = document.getElementById('regSuccess');
- box.classList.add('show');
- box.scrollIntoView({behavior:'smooth',block:'center'});
-});
-
-/* login role tabs + submit notes */
-function setLoginRole(role){
- document.querySelectorAll('.ltab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-ltab')===role); });
- var admin = role==='admin';
- document.getElementById('userLoginForm').style.display = admin ? 'none' : '';
- document.getElementById('adminLoginForm').style.display = admin ? '' : 'none';
- document.getElementById('loginBadge').textContent = admin ? 'ADMIN' : 'PARTICIPANT';
- document.getElementById('loginEyebrow').textContent = admin ? 'COMMITTEE ADMINISTRATION' : 'PARTICIPANT LOGIN';
- document.getElementById('loginH1').textContent = admin ? 'Admin Portal Login' : 'Welcome Back';
- document.getElementById('loginIntro').textContent = admin ? 'Committee administrators can log in using authorized credentials to manage team registrations and exports.' : 'Login to your participant account to view your profile, track your registration status and manage your teams.';
- document.getElementById('loginNote').classList.remove('show');
-}
-document.querySelectorAll('.ltab').forEach(function(b){ b.addEventListener('click',function(){ setLoginRole(b.getAttribute('data-ltab')); }); });
-['userLoginForm','adminLoginForm'].forEach(function(id){
- document.getElementById(id).addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('loginNote').classList.add('show'); });
-});
-document.getElementById('signupForm').addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('signupNote').classList.add('show'); });
-
-/* forgot password wizard */
-function fpGo(step){
- [1,2,3].forEach(function(n){
-   document.getElementById('fpStep'+n).style.display = n===step ? '' : 'none';
- });
- document.querySelectorAll('#fpSteps span').forEach(function(s){ s.classList.toggle('on', +s.getAttribute('data-fpstep')===step); });
- document.getElementById('fpDone').classList.remove('show');
-}
-document.getElementById('fpStep1').addEventListener('submit',function(e){ e.preventDefault(); fpGo(2); });
-document.getElementById('fpStep2').addEventListener('submit',function(e){
- e.preventDefault();
- var v = document.getElementById('fp-code').value.trim();
- if(!/^\d{6}$/.test(v)){ document.getElementById('fp-code').focus(); return; }
- fpGo(3);
-});
-document.getElementById('fpStep3').addEventListener('submit',function(e){
- e.preventDefault();
- if(document.getElementById('fp-new').value !== document.getElementById('fp-confirm').value){ document.getElementById('fp-confirm').focus(); return; }
- document.getElementById('fpStep3').style.display='none';
- document.getElementById('fpDone').classList.add('show');
-});
-
 /* hero cursor tilt: the glass stack leans TOWARD the cursor on both axes.
    Driven by pointer movement over the whole hero section. Tracking is fast
    (lerp 0.26/frame) so the panels answer the mouse immediately; only the
@@ -1298,7 +1244,30 @@ prepareTextFeedback();
 new MutationObserver(prepareTextFeedback).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 setRegTrack('exhibition');
 showView(location.hash.slice(1)||'home',true);
-document.querySelector('.hero').addEventListener('pointermove',function(e){if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var stack=document.getElementById('referenceStack'),r=this.getBoundingClientRect();stack.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*8)+'deg');stack.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*8)+'deg');});document.querySelector('.hero').addEventListener('pointerleave',function(){var s=document.getElementById('referenceStack');s.style.setProperty('--rx','0deg');s.style.setProperty('--ry','0deg');});
+/* One animation clock smooths pointer input independently of display refresh rate. */
+(function(){
+ var art=document.getElementById('heroArt'),stack=document.getElementById('referenceStack');
+ var reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(pointer:fine)');
+ var tx=0,ty=0,x=0,y=0,frame=0,last=0;
+ function render(now){
+  var dt=Math.min(40,last?now-last:16.67);last=now;
+  var blend=1-Math.exp(-dt/115);x+=(tx-x)*blend;y+=(ty-y)*blend;
+  stack.style.setProperty('--rx',x.toFixed(3)+'deg');stack.style.setProperty('--ry',y.toFixed(3)+'deg');
+  if(Math.abs(tx-x)+Math.abs(ty-y)>.012)frame=requestAnimationFrame(render);else{frame=0;last=0;}
+ }
+ function run(){if(!frame)frame=requestAnimationFrame(render);}
+ function reset(){tx=0;ty=0;run();}
+ art.closest('.hero').addEventListener('pointermove',function(e){
+  if(e.pointerType==='touch'||reduced.matches||!fine.matches)return;
+  var r=art.getBoundingClientRect();
+  var nx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2)));
+  var ny=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height/2)));
+  tx=-ny*5;ty=nx*6;run();
+ },{passive:true});
+ art.closest('.hero').addEventListener('pointerleave',reset);
+ reduced.addEventListener('change',function(){cancelAnimationFrame(frame);frame=0;x=y=tx=ty=0;stack.style.setProperty('--rx','0deg');stack.style.setProperty('--ry','0deg');});
+ document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else reset();});
+})();
 
 /* Segment visible graphemes, retaining Nepali conjuncts and vowel marks together. */
 (function(){
@@ -1322,6 +1291,36 @@ document.querySelector('.hero').addEventListener('pointermove',function(e){if(e.
 
  });
 })();
+
+document.addEventListener('submit',function(e){if(['signupForm','userLoginForm','regForm','fpStep1'].includes(e.target.id)&&!window.pratigyaFirebaseReady){e.preventDefault();e.stopImmediatePropagation();var id={signupForm:'signupNote',userLoginForm:'loginNote',regForm:'regNote',fpStep1:'fpDone'}[e.target.id];var box=document.getElementById(id);box.textContent='Account services are loading. Check your connection and try again.';box.classList.add('show');}},true);
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, GithubAuthProvider, FacebookAuthProvider, signInWithPopup, browserSessionPersistence, setPersistence, reload } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+// Public Firebase web settings. Authorization is enforced by Firebase rules.
+const app = initializeApp({apiKey:'AIzaSyCT6Rmig2ba6hhe7RgOESsW6HCs_FYz-EY',authDomain:'pratigya-2-0.firebaseapp.com',projectId:'pratigya-2-0',appId:'1:250438788317:web:551c4e3592dce71a1ce734'});
+const auth=getAuth(app), db=getFirestore(app), $=id=>document.getElementById(id);
+await setPersistence(auth,browserSessionPersistence);
+let registrationId=null;
+$('regForm').addEventListener('input',function(){registrationId=null;this.dataset.saved='';$('regSuccess').classList.remove('show');});
+document.querySelectorAll('.rtab').forEach(b=>b.addEventListener('click',()=>{registrationId=null;$('regForm').dataset.saved='';$('regSuccess').classList.remove('show');}));
+function note(id,text,error=false){const e=$(id);e.textContent=text;e.classList.add('show');e.classList.toggle('auth-error',error);}
+function message(error){return ({'auth/invalid-credential':'Email or password is incorrect.','auth/email-already-in-use':'Unable to create this account. Try signing in or resetting your password.','auth/weak-password':'Use at least 12 characters with upper and lowercase letters, a number, and a symbol.','auth/password-does-not-meet-requirements':'Use at least 12 characters with upper and lowercase letters, a number, and a symbol.','auth/popup-closed-by-user':'Sign-in was cancelled.','auth/popup-blocked':'Allow the sign-in popup and try again.','auth/account-exists-with-different-credential':'Sign in with the method you originally used for this email.','auth/too-many-requests':'Too many attempts. Please wait before trying again.','auth/network-request-failed':'Check your connection and try again.','permission-denied':'Access was denied. Verify your email and try again.','unavailable':'The service is temporarily unavailable. Please try again.'})[error.code]||'Unable to complete this request. Please try again.';}
+async function busy(form,id,action){if(form.dataset.busy)return;form.dataset.busy='1';const buttons=Array.from(form.querySelectorAll('button'));buttons.forEach(b=>b.disabled=true);try{await action();}catch(e){note(id,message(e),true);}finally{delete form.dataset.busy;buttons.forEach(b=>b.disabled=false);}}
+function profileRef(){return doc(db,'users',auth.currentUser.uid);}
+async function loadRegistrations(){const root=$('myRegistrations');root.replaceChildren();if(!auth.currentUser)return;try{const rows=await getDocs(collection(db,'users',auth.currentUser.uid,'registrations'));if(rows.empty){root.textContent='No team registrations yet.';return;}rows.forEach(row=>{const data=row.data(),card=document.createElement('article');card.className='card';const title=document.createElement('h3'),text=document.createElement('p');title.textContent=data.details?.['rg-team']||'Team registration';text.textContent=row.id+' · '+data.track+' · '+data.status;card.append(title,text);root.append(card);});}catch(e){root.textContent=message(e);}}
+function renderAccount(user){$('accountEmail').textContent=user?.email||'Sign in to view your account.';$('accountName').textContent=user?.displayName||'Your account';$('accountStatus').textContent=user?(user.emailVerified?'Email verified. You can submit team registrations.':'Verify your email before submitting a team registration.'):'You are signed out.';$('verifyEmail').hidden=!user||user.emailVerified;$('checkEmail').hidden=!user||user.emailVerified;$('signOut').hidden=!user;document.querySelectorAll('.navright [data-nav="login"],.navright [data-nav="profile"]').forEach(b=>{b.textContent=user?'My account':'↪ Login';b.dataset.nav=user?'profile':'login';});if(user){$('rg-email').value=user.email||'';$('rg-leader').value=user.displayName||'';}}
+onAuthStateChanged(auth,async user=>{renderAccount(user);registrationId=null;if(user){try{const snapshot=await getDoc(profileRef());const data=snapshot.data();if(data){$('rg-inst').value=data.institution||'';$('rg-phone').value=data.phone||'';$('rg-team').value=data.team||'';}}catch(e){note('accountNote','Signed in. Profile details could not be loaded. Try refreshing.',true);}await loadRegistrations();}else{$('myRegistrations').replaceChildren();$('rg-email').value='';} });
+$('userLoginForm').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'loginNote',async()=>{await signInWithEmailAndPassword(auth,$('lg-email').value.trim(),$('lg-pass').value);$('lg-pass').value='';window.showView('profile');});});
+$('signupForm').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'signupNote',async()=>{const password=$('su-pass').value;if(password.length<12||!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[\W_]/.test(password)){note('signupNote','Use at least 12 characters with upper and lowercase letters, a number, and a symbol.',true);return;}const {user}=await createUserWithEmailAndPassword(auth,$('su-email').value.trim(),password);await updateProfile(user,{displayName:$('su-name').value.trim()});$('su-pass').value='';try{await setDoc(profileRef(),{name:user.displayName,email:user.email,institution:$('su-inst').value.trim(),phone:$('su-phone').value.trim(),team:$('su-team').value.trim()});}catch(e){note('accountNote','Account created. Optional profile details could not be saved.',true);}try{await sendEmailVerification(user);note('accountNote','Account created. Check your inbox for the verification email.');}catch(e){note('accountNote','Account created. Use Send verification email to verify your address.',true);}renderAccount(user);window.showView('profile');});});
+document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>busy(button.parentElement,button.closest('#signupForm')?'signupNote':'loginNote',async()=>{const providers={google:GoogleAuthProvider,github:GithubAuthProvider,facebook:FacebookAuthProvider};const Provider=providers[button.dataset.provider];await signInWithPopup(auth,new Provider());window.showView('profile');})));
+$('signOut').addEventListener('click',async()=>{try{await signOut(auth);$('regForm').reset();$('regSuccess').classList.remove('show');window.showView('login');}catch(e){note('accountNote',message(e),true);}});
+$('verifyEmail').addEventListener('click',()=>busy($('verifyEmail').parentElement,'accountNote',async()=>{if(auth.currentUser){await sendEmailVerification(auth.currentUser);note('accountNote','Verification email sent. Check your inbox and spam folder.');}}));
+$('checkEmail').addEventListener('click',()=>busy($('checkEmail').parentElement,'accountNote',async()=>{if(auth.currentUser){await reload(auth.currentUser);await auth.currentUser.getIdToken(true);renderAccount(auth.currentUser);note('accountNote',auth.currentUser.emailVerified?'Email verified. You can now register your team.':'Email is not verified yet. Open the link in your email first.');}}));
+$('fpStep1').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'fpDone',async()=>{try{await sendPasswordResetEmail(auth,$('fp-email').value.trim());}catch(error){if(!['auth/user-not-found','auth/invalid-email'].includes(error.code))throw error;}note('fpDone','If an account exists for this address, a password reset link has been sent. Check your inbox.');});});
+$('regForm').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,'regNote',async()=>{if(e.target.dataset.saved==='1'){note('regNote','This registration is already saved. View it in My Account.');return;}const user=auth.currentUser;if(!user){note('regNote','Please sign in before registering a team.',true);return;}await reload(user);await user.getIdToken(true);if(!user.emailVerified){note('regNote','Verify your account email first, then choose Check verification in My Account.',true);return;}const details={};e.target.querySelectorAll('input,textarea,select').forEach(field=>{if(field.id&&!field.disabled){if(field.value.length>4000)throw {code:'invalid-argument'};details[field.id]=field.value.trim();}});details['rg-email']=user.email;const track=document.querySelector('.rtab.active').dataset.rtab;registrationId ||= crypto.randomUUID();await setDoc(doc(db,'users',user.uid,'registrations',registrationId),{track,details,status:'pending',fee:2000,createdAt:serverTimestamp()});e.target.dataset.saved='1';$('regCode').textContent=registrationId;$('regSuccess').classList.add('show');note('regNote','Registration saved. Payment is pending committee verification.');await loadRegistrations();});});
+window.pratigyaFirebaseReady=true;
 
 </script>
 </body>

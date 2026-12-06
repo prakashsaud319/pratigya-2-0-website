@@ -1,27 +1,19 @@
-# प्रतिज्ञा 2.0 – PRATIGYA 2.0 Website
+# Pratigya 2.0
 
-A faithful front-end recreation of the PRATIGYA 2.0 website — the national tech-fest & exhibition organized by the **Society of Engineering Students (SOES), School of Engineering, Far Western University**, Mahendranagar, Kanchanpur, Nepal.
+Static event website deployed from main to Vercel. Serve index.html over HTTP for local development.
 
-**Event:** Magh 16, 2083 B.S. · School of Engineering, Far Western University
+## Accounts and registration
 
-## What's inside
+Firebase project: pratigya-2-0. Email/password and Google sign-in are enabled. Passwords require at least 12 characters, upper and lowercase letters, a number, and a symbol. Authentication uses session persistence. Firebase sends verification and password reset emails. Verified participants can submit teams and view their own registrations in My Account. Payments remain pending committee verification.
 
-A single self-contained `index.html` with all pages and interactions built in:
+Firestore stores profiles under users/{uid} and submissions under users/{uid}/registrations/{id}. firestore.rules is the source copy of the deployed owner-only rules. Participants cannot approve registrations or verify payments. Committee review currently uses the Firebase console; there is no public admin dashboard.
 
-- **Home** — hero with the isometric glass-panel artwork that tilts in 3D toward the cursor, a trailing fish cursor effect with living-water ripples, live countdown to the event, sponsor marquee, Season 1 highlights, impact stats, tracks, how-it-works steps, prizes and the final call to action
-- **Competitions** — TechNova 2026, BuildX 2026 and Engineering Darpan tracks
-- **Programme** — the event-day schedule
-- **Gallery** — Season 1 (2079 B.S.) moments
-- **Sponsors** — sponsorship tiers and benefits
-- **About** — about SOES, FAQs and the organizing committee
-- **Register / Login / Sign Up / Forgot Password** — front-end flows with a 3-step password-reset wizard
+GitHub and Facebook sign-in are not enabled yet: each requires a developer OAuth application and its credentials to be configured in Firebase. Do not put provider client secrets in the website or repository.
 
-Light / Dark / System theme toggle included. No build step — just open `index.html` in a browser.
+## Security headers
 
-## Tech
+vercel.json includes CSP with exact hashes for both inline scripts, frame protection, MIME protection, HSTS, referrer policy, and restricted browser permissions. After changing inline JavaScript, regenerate its SHA-256 hashes in the CSP before deployment. Firebase browser configuration is public; data authorization is enforced by Firebase rules.
 
-Plain HTML, CSS and JavaScript in one file — no dependencies.
+## Checks
 
----
-
-Recreated for learning and portfolio purposes. Original event site: https://pratigya20.vercel.app/
+Checked 11 pages at 320, 768, and 1440 pixels. Verified Firebase signup/sign-in, weak-password rejection, owner isolation, anonymous rejection, and unverified registration denial using disposable accounts, which were removed afterward.
