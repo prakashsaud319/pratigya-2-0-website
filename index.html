@@ -331,6 +331,13 @@ section{scroll-margin-top:105px}.navlinks.open{max-height:calc(100dvh - 120px);o
 
 
 #waterFx{z-index:0}header,main,footer{z-index:1}
+
+/* Main title: smooth color feedback without moving or splitting the glyphs. */
+.hero h1.text-feedback{background:none;color:#0a649b;-webkit-text-fill-color:currentColor;transition:color .35s ease,text-shadow .35s ease;cursor:default}
+html.dark .hero h1.text-feedback{color:#b9eafa}
+.hero h1.text-feedback:hover,.hero h1.text-feedback:active{color:#fff!important;-webkit-text-fill-color:currentColor;text-shadow:0 2px 14px rgba(9,87,137,.5);filter:none}
+html.dark .hero h1.text-feedback:hover,html.dark .hero h1.text-feedback:active{color:#299bd7!important;text-shadow:0 0 24px rgba(41,155,215,.24)}
+@media(prefers-reduced-motion:reduce){.hero h1.text-feedback{transition:none}}
 </style>
 </head>
 <body>
