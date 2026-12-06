@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>प्रतिज्ञा 2.0 – Nepal National Tech-Fest & Exhibition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#f4fafd; --bg2:#d7edfa; --bg3:#dff6ef;
+  --ink:#0d2f4b; --ink2:#33566e; --muted:#4a6b82;
+  --blue:#0b6ab5; --teal:#0891a0; --teal2:#0aa89b;
+  --grad:linear-gradient(100deg,#0b5fa3,#0a8a9e);
+  --card:#ffffff; --card2:#f7fbfd;
+  --line:#d8eaf2;
+  --gold:#b07d10;
+  --navbg:rgba(255,255,255,.92);
+  --shadow:0 18px 40px rgba(13,64,102,.10);
+  --foot1:#0a3357; --foot2:#051a30;
+}
+html.dark{
+  --bg1:#07182a; --bg2:#0a243d; --bg3:#072a2a;
+  --ink:#eaf5fb; --ink2:#bcd7e6; --muted:#9dbfd2;
+  --card:#0d2b44; --card2:#0a243a; --line:#1c435f;
+  --navbg:rgba(10,35,58,.92);
+  --shadow:0 18px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:linear-gradient(115deg,var(--bg3) 0%,var(--bg1) 34%,var(--bg2) 100%);min-height:100vh;overflow-x:clip}
+.dev{font-family:'Noto Sans Devanagari','Manrope',sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.wrap-wide{max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0;z-index:99}
+/* fish follower */
+#fish{position:fixed;width:84px;height:24px;pointer-events:none;z-index:60;opacity:0;left:0;top:0;will-change:transform,opacity;transform-origin:center center}
+@media(pointer:coarse){#fish{display:none}}
+/* living crystal-water layer: ripple rings + soft glow around the pointer.
+   Fixed, never intercepts input, sits just under the fish (60) so the fish
+   appears to swim inside the water it disturbs. */
+#waterFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+@media(pointer:coarse){#waterFx{display:none}}
+@media(prefers-reduced-motion:reduce){#waterFx{display:none}}
+
+/* header */
+header{position:sticky;top:10px;z-index:50;padding:0 12px}
+.nav{max-width:1240px;margin:0 auto;background:var(--navbg);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;padding:8px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;line-height:1.4;overflow:visible;color:var(--blue);white-space:nowrap;padding:6px 6px}
+.logo .n2{color:var(--teal)}
+.fwu{font-size:10px;font-weight:800;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:3px 7px;letter-spacing:.04em}
+.navlinks{display:flex;gap:2px;flex:1;justify-content:center;flex-wrap:wrap}
+.navlinks button{border:0;background:transparent;font-weight:700;font-size:14.5px;color:var(--ink2);padding:9px 14px;border-radius:999px}
+.navlinks button.active{background:#dff1fb;color:var(--blue)}
+html.dark .navlinks button.active{background:#143d5e;color:#7fd4e8}
+.navright{display:flex;gap:8px;align-items:center;margin-left:auto}
+.pillbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.btn-grad{background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14.5px;box-shadow:0 10px 24px rgba(11,106,181,.30);display:inline-flex;align-items:center;gap:8px}
+.btn-grad:hover{filter:brightness(1.07)}
+.btn-white{background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14.5px}
+.btn-white:hover{border-color:var(--blue);color:var(--blue)}
+.menuBtn{display:none}
+@media(max-width:860px){.navlinks{display:none;width:100%;order:3;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left}.menuBtn{display:inline-flex}}
+
+/* generic */
+.view{display:none}
+.view.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.view{animation:none}}
+.eyebrow{letter-spacing:.18em;font-size:11.5px;font-weight:800;color:var(--gold);text-transform:uppercase}
+.eyebrow.teal{color:var(--teal)}
+.dash{width:44px;height:4px;border-radius:99px;background:var(--grad);margin:0 0 14px}
+h1.page{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:10px 0 14px;font-weight:900;letter-spacing:-.02em}
+h2.sec{font-size:clamp(30px,4.4vw,48px);line-height:1.12;margin:8px 0 12px;font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:17px;line-height:1.65;max-width:680px}
+section{padding:56px 0 10px}
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:600}
+.crumb b{color:var(--blue)}
+.tagpill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue)}
+.pagehead{padding:34px 0 44px;border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero{padding:76px 0 30px;position:relative;overflow:visible}
+.hero-pill{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px}
+.hero-pill span{color:#b04a3a;letter-spacing:.14em;font-size:11px}
+.hero h1{font-size:clamp(44px,10vw,118px);line-height:1.45;margin:10px 0 6px;padding-top:.30em;padding-bottom:.08em;overflow:visible;font-weight:900;background:linear-gradient(95deg,#0a4f86,#0b7ab8 45%,#0891a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{letter-spacing:.22em;font-weight:900;font-size:clamp(16px,2.4vw,22px);color:var(--ink)}
+.hero p.desc{color:var(--muted);font-size:17.5px;line-height:1.7;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.statpills{display:flex;gap:10px;flex-wrap:wrap}
+.statpill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:13.5px;color:var(--muted);box-shadow:var(--shadow)}
+.statpill b{color:var(--ink);font-size:15px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero-art{position:relative;min-height:460px;perspective:1200px}
+.hero-bg{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:660px;z-index:1;pointer-events:none}
+.hero-bg svg{width:100%;height:auto;display:block;filter:none;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.hero-stage{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:min(500px,100%);height:330px;z-index:3;perspective:1200px}
+.tilt-group{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:6% 52%;will-change:transform}
+.iso-svg{width:100%;height:auto;display:block;overflow:visible}
+@media(max-width:860px){.hero-art{min-height:430px}}
+@media(max-width:520px){.hero-art{min-height:350px}.hero-stage{height:270px}}
+
+/* countdown */
+.count-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:26px;box-shadow:var(--shadow);padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin-top:34px}
+.count-card>*{min-width:0}
+@media(max-width:760px){.count-card{grid-template-columns:1fr}}
+@media(max-width:560px){.count-card{padding:20px 16px}.count-nums{grid-template-columns:repeat(2,1fr);gap:8px}.count-nums div{padding:14px 4px}.count-nums b{font-size:26px}.count-nums span{font-size:10px;letter-spacing:.08em}.hero{padding-top:64px}.statpills{gap:8px}.statpill{padding:9px 12px;font-size:12.5px}}
+.count-nums div{min-width:0}
+.count-nums span{display:block;overflow-wrap:break-word}
+img,svg{max-width:100%}
+h1,h2,h3,p,span,b{overflow-wrap:break-word}
+.count-card h3{font-size:clamp(24px,3.4vw,34px);margin:8px 0 10px;line-height:1.2}
+.count-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.count-nums div{background:var(--card2);border:1px solid var(--line);border-radius:18px;text-align:center;padding:16px 6px}
+.count-nums b{font-size:30px;display:block;color:var(--blue)}
+.count-nums span{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.cd-pill{display:inline-flex;gap:7px;align-items:center;border:1.5px solid #9fd8dc;color:var(--teal);border-radius:999px;padding:6px 13px;font-size:11px;letter-spacing:.14em;font-weight:800}
+.cd-pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+.link-arrow{color:var(--blue);font-weight:800;font-size:14px}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:960px){.grid3,.grid4{grid-template-columns:repeat(2,1fr)}.grid5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.grid3,.grid4,.grid2,.grid5{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+.card h3{margin:0 0 10px;font-size:19px;line-height:1.3}
+.card p{color:var(--muted);line-height:1.65;font-size:15px;margin:0}
+.num{color:var(--teal);font-size:26px;font-weight:900;margin-bottom:12px}
+.track{overflow:hidden;padding:0}
+.track .art{height:170px;background:linear-gradient(120deg,#0a6fc0,#0a9db0);display:flex;align-items:center;justify-content:center;position:relative}
+.track .art svg{width:82%;height:130px;filter:none;shape-rendering:geometricPrecision}
+.track .body{padding:24px 26px 26px}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 18px}
+.mini p{font-size:14px}
+.mini .tba{color:var(--teal);font-weight:800}
+.card .btn-grad,.card .btn-white{width:100%;justify-content:center;margin-top:8px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px 12px;text-align:center}
+.stat-card b{font-size:32px;color:var(--teal);display:block}
+.stat-card span{font-weight:800;font-size:14.5px}
+.explore-card{display:flex;flex-direction:column;gap:10px;min-height:250px}
+.explore-card .top{display:flex;justify-content:space-between;align-items:center}
+.iconchip{width:44px;height:44px;border-radius:50%;background:#dff1fb;display:flex;align-items:center;justify-content:center;font-size:20px}
+html.dark .iconchip{background:#143d5e}
+.explore-card .meta{font-size:10.5px;letter-spacing:.16em;font-weight:800;color:var(--muted)}
+.explore-card a{margin-top:auto;color:var(--blue);font-weight:800}
+
+/* themes */
+.filterbar{background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:34px 0 8px}
+.filterbar button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;color:var(--ink2)}
+.filterbar button.active{background:var(--grad);color:#fff;border-color:transparent}
+.filterbar .sp{flex:1}
+.theme-card h3{font-size:19px}
+.theme-sub{color:var(--blue);font-weight:800;font-size:14.5px;line-height:1.5;margin:6px 0 12px}
+.theme-list{border:1px solid var(--line);border-radius:16px;padding:8px 18px;background:var(--card2)}
+.theme-list p{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.theme-list p:last-child{border-bottom:0}
+
+/* programme */
+.flow p{border-left:3px solid var(--teal);padding:2px 0 2px 14px;margin:0 0 18px}
+.flow p small{display:block;letter-spacing:.08em;color:var(--muted);font-weight:800;font-size:11px}
+.flow p b{font-size:15px}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{position:relative;padding:0 0 14px 24px;color:var(--muted);line-height:1.6;font-size:15px}
+ul.ticks li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:3px;background:var(--teal)}
+ul.ticks .tba{color:var(--teal);font-weight:800}
+
+/* gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal-grid{grid-template-columns:1fr}}
+.gal{border-radius:20px;overflow:hidden;position:relative;min-height:230px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
+.gal.tall{grid-row:span 2;min-height:480px}
+.gal .cap{padding:18px;background:linear-gradient(transparent,rgba(4,30,52,.82));width:100%}
+.gal .cap small{letter-spacing:.16em;font-size:10.5px;font-weight:800;color:#ffd97a}
+.gal .cap h3{margin:4px 0 0;font-size:19px}
+.g1{background:linear-gradient(150deg,#7a4a2b,#2e5f7a)}
+.g2{background:linear-gradient(150deg,#2e7a5f,#274b73)}
+.g3{background:linear-gradient(150deg,#5b3a7a,#2e5f7a)}
+.g4{background:linear-gradient(150deg,#a05a2c,#7a2e3a)}
+.g5{background:linear-gradient(150deg,#2c6ea0,#3a7a4a)}
+.g6{background:linear-gradient(150deg,#3a5f8a,#6e3a7a)}
+.g7{background:linear-gradient(150deg,#1f6f7a,#274b73)}
+
+/* sponsors */
+.tier{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.14em;font-weight:800;margin-bottom:14px}
+.cta-band{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+
+/* faq */
+.faq{max-width:820px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.faq-item button{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;font-size:16.5px;font-weight:800;color:var(--ink);text-align:left}
+.faq-item .plus{flex:none;width:30px;height:30px;border-radius:50%;background:#dff1fb;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px}
+html.dark .faq-item .plus{background:#143d5e}
+.faq-body{display:none;padding:0 22px 20px;color:var(--muted);line-height:1.7;font-size:15px}
+.faq-item.open .faq-body{display:block}
+.faq-item.open .plus{transform:rotate(45deg)}
+
+/* footer */
+.wave{margin-top:70px;display:block;width:100%;height:70px}
+footer{background:linear-gradient(180deg,var(--foot1),var(--foot2));color:#cfe4f2;padding:8px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:28px;padding:26px 0 30px}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer h4{color:#fff;margin:0 0 14px;font-size:16px}
+footer p,footer a{color:#b9d2e2;font-size:14px;line-height:1.7}
+footer a{display:block;padding:5px 0;min-height:32px}
+footer a.hl{color:#4fe3c1;font-weight:800}
+.foot-logo{font-size:22px;font-weight:900;color:#fff}
+.foot-logo span{color:#4fe3c1}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;font-size:11px;color:#7fd4e8}
+.socials{display:flex;gap:10px;margin:14px 0 10px}
+.socials a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;padding:0}
+.s-fb{background:#1877f2}.s-mail{background:#fff;color:#333!important}.s-tel{background:#0a8a9e}
+.copyright{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:12.5px;color:#8fb2c7}
+.modal{position:fixed;inset:0;background:rgba(5,25,45,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border-radius:24px;max-width:440px;width:100%;padding:30px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px;font-size:22px}
+.modal p{color:var(--muted);line-height:1.65;font-size:15px}
+
+/* forms */
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+.fgroup{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue);text-transform:uppercase;margin:24px 0 12px}
+.fgroup:first-child{margin-top:0}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
+.field textarea{min-height:92px;resize:vertical}
+.field .help{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.rtabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;color:var(--ink2)}
+.rtabs button.active{background:var(--grad);color:#fff;border-color:transparent}
+.reg-grid{display:grid;grid-template-columns:1.65fr .9fr;gap:20px;align-items:start}
+@media(max-width:860px){.reg-grid{grid-template-columns:1fr}}
+.info-list{display:grid;gap:0}
+.info-list div{padding:12px 0;border-bottom:1px dashed var(--line)}
+.info-list div:last-child{border-bottom:0}
+.info-list b{display:block;font-size:14.5px}
+.info-list span{color:var(--muted);font-size:14px;line-height:1.55}
+.note-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:14px;line-height:1.6}
+.success-box{display:none;background:#e8f7ee;border:1.5px solid #7cc79b;border-radius:16px;padding:18px 20px;margin-top:18px}
+html.dark .success-box{background:#0e2f22;border-color:#2c6e4e}
+.success-box.show{display:block}
+.success-box b.code{font-size:20px;color:var(--teal);letter-spacing:.04em}
+.steps3{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.steps3 span{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;color:var(--muted)}
+.steps3 span.on{background:var(--grad);color:#fff;border-color:transparent}
+.formlink{color:var(--blue);font-weight:700}
+.center-card{max-width:540px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="waterFx" aria-hidden="true"></canvas>
+<svg id="fish" viewBox="0 0 84 24" aria-hidden="true"><path d="M17 12 L3 4.5 Q7.5 12 3 19.5 Z" fill="rgba(165,215,245,.40)" stroke="rgba(90,160,210,.55)" stroke-width="1.1" stroke-linejoin="round"/><path d="M15 12 Q34 3.5 56 5 Q74 6.5 83 12 Q74 17.5 56 19 Q34 20.5 15 12 Z" fill="rgba(175,220,248,.38)" stroke="rgba(90,160,210,.55)" stroke-width="1.1"/><path d="M44 7.5 Q50 12 44 16.5 Q47 12 44 7.5 Z" fill="rgba(120,185,230,.35)"/><circle cx="73" cy="10.3" r="1.7" fill="rgba(46,122,176,.75)"/></svg>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#" data-nav="home"><span class="dev">प्रतिज्ञा</span><span class="n2">2.0</span><span class="fwu">FWU</span></a>
+    <button class="pillbtn menuBtn" id="menuBtn" aria-label="Menu">☰ Menu</button>
+    <nav class="navlinks" id="navlinks">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="competitions">Competitions</button>
+      <button data-nav="programme">Programme</button>
+      <button data-nav="gallery">Gallery</button>
+      <button data-nav="sponsors">Sponsors</button>
+      <button data-nav="about">About</button>
+    </nav>
+    <div class="navright">
+      <button class="pillbtn" id="themeBtn">🖥 System ▾</button>
+      <button class="pillbtn" data-nav="login">↪ Login</button>
+      <button class="btn-grad" data-nav="register">Register now</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main class="view active" id="view-home">
+  <div class="wrap">
+    <div class="hero hero-grid">
+      <div>
+        <span class="hero-pill"><span class="dev">विद्यार्थी नवप्रवर्तन महोत्सव</span> · NEPAL</span>
+        <h1 class="dev">प्रतिज्ञा 2.0</h1>
+        <div class="sub">TECH-FEST &amp; EXHIBITION</div>
+        <p class="desc">A national stage for students across Nepal to build working prototypes, pitch original ideas, and engineer autonomous robotics. Organised by the School of Engineering, Far Western University.</p>
+        <div class="hero-cta">
+          <button class="btn-grad" data-nav="register">Register your team →</button>
+          <button class="btn-white" data-nav="competitions">Explore competitions</button>
+        </div>
+        <div class="statpills">
+          <span class="statpill"><b>5,000+</b> People reached</span>
+          <span class="statpill"><b>500K+</b> Social media reach</span>
+          <span class="statpill"><b>30+</b> Schools &amp; colleges</span>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt">
+       <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 520 330" shape-rendering="geometricPrecision">
+          <!-- sky accents: sun + paper kite, all hard-edged flat shapes -->
+          <circle cx="452" cy="52" r="20" fill="#f6c453"/>
+          <circle cx="452" cy="52" r="27" fill="none" stroke="#f6c453" stroke-width="2" stroke-dasharray="4 6"/>
+          <g>
+            <polygon points="66,26 84,48 66,70 48,48" fill="#e2574c"/>
+            <polygon points="66,26 84,48 66,48" fill="#f2b138"/>
+            <polygon points="66,48 84,48 66,70" fill="#0a8a9e"/>
+            <path d="M66 70 q-6 14 2 24 q8 10 2 22" fill="none" stroke="#33566e" stroke-width="2"/>
+            <polygon points="62,92 72,96 64,102" fill="#e2574c"/>
+            <polygon points="66,110 76,114 68,120" fill="#2fae6e"/>
+          </g>
+          <!-- Himalayas: layered peaks with crisp snow caps -->
+          <polygon points="10,238 120,104 230,238" fill="#a9cdec"/>
+          <polygon points="120,104 142,132 128,126 120,138 110,124 100,134" fill="#ffffff"/>
+          <polygon points="140,238 292,64 444,238" fill="#8fbde6"/>
+          <polygon points="292,64 322,98 306,90 294,106 282,88 268,100" fill="#ffffff"/>
+          <polygon points="330,238 428,128 510,238" fill="#b7d6f2"/>
+          <polygon points="428,128 446,150 436,144 428,156 420,142 412,150" fill="#ffffff"/>
+          <!-- prayer-flag string between the peaks -->
+          <path d="M118 158 Q250 196 388 160" fill="none" stroke="#33566e" stroke-width="1.8"/>
+          <g stroke="none">
+            <polygon points="150,168 164,172 162,184 148,180" fill="#2f6fd0"/>
+            <polygon points="182,176 196,179 194,191 180,188" fill="#f4f6f8"/>
+            <polygon points="214,181 228,183 227,195 213,193" fill="#e2574c"/>
+            <polygon points="246,184 260,184 260,196 246,196" fill="#2fae6e"/>
+            <polygon points="278,183 292,181 293,193 279,195" fill="#f2b138"/>
+            <polygon points="310,179 324,176 326,188 312,191" fill="#2f6fd0"/>
+            <polygon points="342,172 356,168 358,180 344,184" fill="#e2574c"/>
+          </g>
+          <!-- pagoda temple: three crisp tiered roofs -->
+          <g>
+            <rect x="196" y="216" width="76" height="30" fill="#7a4632"/>
+            <rect x="224" y="224" width="20" height="22" fill="#223c55"/>
+            <polygon points="186,220 234,198 282,220 270,226 234,208 198,226" fill="#223c55"/>
+            <rect x="208" y="192" width="52" height="12" fill="#8a5240"/>
+            <polygon points="200,196 234,178 268,196 258,201 234,186 210,201" fill="#2c4d6e"/>
+            <rect x="218" y="168" width="32" height="10" fill="#7a4632"/>
+            <polygon points="212,172 234,158 256,172 248,176 234,164 220,176" fill="#223c55"/>
+            <rect x="231" y="146" width="6" height="12" fill="#d99a3d"/>
+            <circle cx="234" cy="143" r="4" fill="#f2b138"/>
+          </g>
+          <!-- white stupa with golden spire -->
+          <g>
+            <rect x="330" y="240" width="104" height="8" fill="#d7e5ee"/>
+            <rect x="340" y="230" width="84" height="10" fill="#e8f1f7"/>
+            <path d="M348 230 a34 30 0 0 1 68 0 Z" fill="#f7fbfd"/>
+            <rect x="368" y="188" width="28" height="14" fill="#eef4f8" stroke="#c9dbe8" stroke-width="1.5"/>
+            <rect x="374" y="176" width="16" height="12" fill="#d99a3d"/>
+            <polygon points="382,140 390,176 374,176" fill="#e8a83e"/>
+            <circle cx="382" cy="136" r="4.5" fill="#c47f24"/>
+            <line x1="374" y1="194" x2="390" y2="194" stroke="#0b6ab5" stroke-width="2.4"/>
+            <circle cx="378" cy="194" r="1.8" fill="#0b6ab5"/><circle cx="386" cy="194" r="1.8" fill="#0b6ab5"/>
+          </g>
+          <!-- ground + lake band -->
+          <rect x="10" y="246" width="500" height="12" fill="#4d9e7f"/>
+          <rect x="10" y="258" width="500" height="52" fill="#7fb3d9"/>
+          <g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+            <line x1="36" y1="272" x2="86" y2="272"/><line x1="150" y1="296" x2="214" y2="296"/>
+            <line x1="300" y1="270" x2="344" y2="270"/><line x1="420" y1="292" x2="478" y2="292"/>
+          </g>
+          <!-- boats: hard-edged hulls on the lake -->
+          <g>
+            <path d="M104 284 l10 10 h44 l10 -10 Z" fill="#3c5a78"/>
+            <rect x="130" y="270" width="5" height="14" fill="#223c55"/>
+            <polygon points="135,270 135,282 150,282" fill="#e2574c"/>
+            <circle cx="118" cy="278" r="4" fill="#223c55"/>
+          </g>
+          <g>
+            <path d="M330 292 l9 9 h38 l9 -9 Z" fill="#2c4d6e"/>
+            <rect x="352" y="279" width="4.5" height="13" fill="#223c55"/>
+            <polygon points="356,279 356,290 369,290" fill="#f2b138"/>
+            <circle cx="342" cy="286" r="3.6" fill="#223c55"/>
+          </g>
+          <g>
+            <path d="M428 276 l8 8 h32 l8 -8 Z" fill="#3c6a90"/>
+            <circle cx="448" cy="270" r="3.4" fill="#223c55"/>
+          </g>
+        </svg>
+       </div>
+       <div class="hero-stage" aria-hidden="true">
+        <div class="tilt-group" id="tiltGroup">
+         <svg class="iso-svg" viewBox="0 0 480 330">
+          <defs>
+           <clipPath id="clipUpper"><path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z"/></clipPath>
+           <clipPath id="clipLower"><path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z"/></clipPath>
+           <clipPath id="clipMid"><path d="M64 149 Q35 162 64 175 L211 241 Q240 254 269 241 L416 175 Q445 162 416 149 L269 83 Q240 70 211 83 Z"/></clipPath>
+           <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+           </radialGradient>
+           <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#06294e"/>
+            <stop offset="34%" stop-color="#0a4d8c"/>
+            <stop offset="64%" stop-color="#0b78b4"/>
+            <stop offset="100%" stop-color="#07a3ae"/>
+           </linearGradient>
+           <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <!-- soft shadows cast to the south-east -->
+          <path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z" fill="rgba(70,110,145,.32)" filter="url(#softBlur)" transform="translate(12 16)"/>
+          <path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z" fill="rgba(70,110,145,.30)" filter="url(#softBlur)" transform="translate(12 14)"/>
+          <!-- lower glass panel: more transparent -->
+          <path d="M64 192 Q35 205 64 218 L211 284 Q240 297 269 284 L416 218 Q445 205 416 192 L269 126 Q240 113 211 126 Z" fill="rgba(125,185,230,.34)" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>
+          <g id="gridLower" clip-path="url(#clipLower)" stroke="rgba(80,125,160,.24)" stroke-width="1"></g>
+          <!-- middle glass panel: gridded, blue-tinted -->
+          <path d="M64 149 Q35 162 64 175 L211 241 Q240 254 269 241 L416 175 Q445 162 416 149 L269 83 Q240 70 211 83 Z" fill="rgba(170,215,245,.30)" stroke="rgba(255,255,255,.85)" stroke-width="1.4"/>
+          <g id="gridMid" clip-path="url(#clipMid)" stroke="rgba(80,125,160,.28)" stroke-width="1"></g>
+          <!-- upper glass panel: raised, clearer -->
+          <path d="M64 105 Q35 118 64 131 L211 197 Q240 210 269 197 L416 131 Q445 118 416 105 L269 39 Q240 26 211 39 Z" fill="rgba(255,255,255,.42)" stroke="rgba(255,255,255,.96)" stroke-width="1.6"/>
+          <ellipse cx="272" cy="106" rx="98" ry="36" fill="url(#glowGrad)" clip-path="url(#clipUpper)"/>
+          <g id="gridUpper" clip-path="url(#clipUpper)" stroke="rgba(80,125,160,.20)" stroke-width="1"></g>
+          <!-- teal diagonal dash marks on the upper panel -->
+          <line x1="212" y1="160" x2="254" y2="141" stroke="#0891a0" stroke-width="3" stroke-linecap="round"/>
+          <line x1="366" y1="99" x2="392" y2="87" stroke="#0891a0" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- "2.0" badge: drawn in the SAME SVG space as the panels, mapped onto the
+               upper panel's isometric plane (local X along the top→right edge at +24°,
+               local Y along the right→bottom edge at 180°−24°) so its edges stay parallel
+               to the panel edges and it lies flat on the panel's north-east quadrant.
+               Because it lives inside the tilt group's SVG, it inherits the exact same
+               3D tilt as the panels and can never detach from the surface. -->
+          <g transform="translate(265 74) matrix(0.9135 0.4067 -0.9135 0.4067 0 0)" aria-hidden="true">
+           <rect x="-59" y="-29" width="118" height="58" rx="12" fill="rgba(10,50,80,.28)"/>
+          </g>
+          <g id="heroBadge" transform="translate(252 60) matrix(0.9135 0.4067 -0.9135 0.4067 0 0)">
+           <rect x="-59" y="-29" width="118" height="58" rx="12" fill="url(#badgeGrad)" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+           <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#ffffff" style="font-family:'Manrope',sans-serif;letter-spacing:.01em">2.0</text>
+          </g>
+         </svg>
+        </div>
+       </div>
+      </div>
+    </div>
+
+    <div class="count-card reveal">
+      <div>
+        <span class="cd-pill"><i></i> COUNTDOWN TO MAGH 16</span>
+        <h3>Countdown to Magh 16, 2083 B.S. · 10 AM</h3>
+        <p style="color:var(--muted);line-height:1.65;margin:0">Get your projects, prototypes, ideas and robotics machines ready before the national showcase begins on Magh 16 at 10:00 AM.</p>
+        <p style="margin:16px 0 0;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span style="font-size:13px;color:var(--muted);font-weight:700">◎ Target: Magh 16, 2083 B.S., 10:00 AM (NPT)</span> <a class="link-arrow" href="#" data-nav="register">Register your team now →</a></p>
+      </div>
+      <div class="count-nums">
+        <div><b id="cd-d">--</b><span>DAYS</span></div>
+        <div><b id="cd-h">--</b><span>HOURS</span></div>
+        <div><b id="cd-m">--</b><span>MINUTES</span></div>
+        <div><b id="cd-s">--</b><span>SECONDS</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="dash"></div><div class="eyebrow">Three National Tracks</div>
+    <h2 class="sec">Find your way to take part</h2>
+    <p class="lead">Choose the competition that best fits your project, pitch or robotics build. Participation is open to students from schools and colleges across Nepal; final team and eligibility rules will be published by the committee.</p>
+    <div style="height:22px"></div>
+    <div class="grid3" id="home-tracks"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Why take part?</h2>
+    <p class="lead">PRATIGYA 2.0 gives students a place to learn by doing, share their work and connect with peers from across Nepal.</p>
+    <div style="height:22px"></div>
+    <div class="grid4" id="why-grid"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">A three-phase national programme</h2>
+    <p class="lead">The proposal structures PRATIGYA 2.0 for continuous campus engagement, technical skill-building and a grand final showcase.</p>
+    <div style="height:22px"></div>
+    <div class="grid3" id="phase-grid"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div><div class="eyebrow teal">Explore Pratigya 2.0</div>
+    <h2 class="sec">Navigate event resources &amp; pages</h2>
+    <p class="lead">Every part of PRATIGYA 2.0 is organized into dedicated pages for fast, focused exploration.</p>
+    <div style="height:22px"></div>
+    <div class="grid4">
+      <div class="card explore-card reveal"><div class="top"><span class="iconchip">🗓</span><span class="meta">PHASE 01–03 &amp; PDF</span></div><h3>Programme, Schedule &amp; Guidelines</h3><p>Review the 3-phase national programme, schedule PDF updates, participation rules and fee details.</p><a href="#" data-nav="programme">Open page →</a></div>
+      <div class="card explore-card reveal"><div class="top"><span class="iconchip">📷</span><span class="meta">SEASON 1 · 2079</span></div><h3>PRATIGYA Season 1 Gallery</h3><p>Explore captured moments from Season 1 project demonstrations, Engineering Darpan &amp; civil models.</p><a href="#" data-nav="gallery">Open page →</a></div>
+      <div class="card explore-card reveal"><div class="top"><span class="iconchip">🤝</span><span class="meta">06 TIERS</span></div><h3>Sponsorship Opportunities</h3><p>Connect your brand with 5,000+ visitors, 30+ institutions and 500K+ digital reach across Nepal.</p><a href="#" data-nav="sponsors">Open page →</a></div>
+      <div class="card explore-card reveal"><div class="top"><span class="iconchip">❓</span><span class="meta">SOES · FWU</span></div><h3>FAQs &amp; Organizing Committee</h3><p>Find answers to common questions and reach the School of Engineering committee directly.</p><a href="#" data-nav="about">Open page →</a></div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ COMPETITIONS ============ -->
+<main class="view" id="view-competitions">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Competitions</b></span><span class="tagpill">3 NATIONAL OPEN TRACKS</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Competitions &amp; Themes</div>
+    <h1 class="page">Competitions &amp; Official Themes</h1>
+    <p class="lead">Explore all three national competition tracks — Project Exhibition &amp; Model Making Competition, Idea-verse 2026, and Robotics — along with their complete theme domains.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="dash"></div><div class="eyebrow">Three National Tracks</div>
+    <h2 class="sec">Find your way to take part</h2>
+    <p class="lead">Choose the competition that best fits your project, pitch or robotics build. Participation is open to students from schools and colleges across Nepal; final team and eligibility rules will be published by the committee.</p>
+    <div style="height:22px"></div>
+    <div class="grid3" id="comp-tracks"></div>
+
+    <div class="filterbar">
+      <button class="fbtn active" data-filter="all">All Competition Themes</button>
+      <button class="fbtn" data-filter="exhibition">Project Exhibition &amp; Model Making</button>
+      <button class="fbtn" data-filter="ideaverse">Idea-verse 2026</button>
+      <button class="fbtn" data-filter="robotics">Robotics</button>
+      <span class="sp"></span>
+      <button class="btn-grad" data-nav="register">Proceed to registration</button>
+    </div>
+
+    <div class="theme-group" data-group="exhibition">
+      <div style="height:26px"></div><div class="dash"></div>
+      <h2 class="sec">PRATIGYA 2.0 – Exhibition Competition Themes</h2>
+      <p class="lead">Select one theme for your project exhibition or model making entry.</p>
+      <div style="height:20px"></div>
+      <div class="grid3">
+        <div class="card theme-card reveal"><h3>THEME 1: Sustainable and Climate-Resilient Infrastructure</h3><div class="theme-sub">Engineering a Sustainable, Resilient and Climate-Adaptive Future</div><p>Innovative, environmentally responsible engineering for a changing climate.</p><div style="height:12px"></div><div class="theme-list">
+          <p>Earthquake resistance and disaster resilience</p><p>Sustainable roads, bridges and transportation</p><p>Flood control, river training and water management</p><p>Climate-resilient urban infrastructure</p><p>Green buildings and eco-friendly materials</p><p>Renewable energy and sustainable hydropower</p><p>Landslide mitigation and slope stabilization</p><p>Rainwater harvesting and sustainable drainage</p><p>BIM planning, design and lifecycle management</p></div></div>
+        <div class="card theme-card reveal"><h3>THEME 2: Smart Cities and Intelligent Built Environment</h3><div class="theme-sub">Integrating Engineering, Digital Technologies and Intelligent Infrastructure</div><p>Intelligent, efficient and sustainable cities powered by data.</p><div style="height:12px"></div><div class="theme-list">
+          <p>Smart city planning and digital urban development</p><p>BIM, smart infrastructure and digital twins</p><p>IoT-based buildings and infrastructure</p><p>Intelligent transportation and traffic management</p><p>Automated parking and smart mobility</p><p>Smart water, drainage and waste management</p><p>Robotics and construction automation</p><p>Sensor-based structural health monitoring</p><p>GIS and BIM integration</p><p>3D, 4D and 5D BIM applications</p></div></div>
+        <div class="card theme-card reveal"><h3>THEME 3: Innovative Architecture and Future Habitat</h3><div class="theme-sub">Reimagining Sustainable, Affordable and Resilient Living Spaces</div><p>Creative architecture, advanced building and future habitats.</p><div style="height:12px"></div><div class="theme-list">
+          <p>Futuristic and innovative architecture</p><p>Sustainable and energy-efficient buildings</p><p>Affordable and low-cost housing</p><p>Green architecture and passive design</p><p>Disaster-resilient housing and settlements</p><p>Modular and prefabricated construction</p><p>Vertical cities and space-efficient housing</p><p>Parametric and computational design</p><p>BIM visualization and performance analysis</p><p>Integrated architectural and structural BIM workflows</p><p>Sustainable settlements and adaptive reuse</p></div></div>
+      </div>
+    </div>
+
+    <div class="theme-group" data-group="ideaverse">
+      <div style="height:36px"></div><div class="dash"></div>
+      <h2 class="sec">Idea-verse 2026 · Ideathon Themes</h2>
+      <p class="lead">Choose a theme and develop a practical idea that responds to a real-world challenge.</p>
+      <div style="height:20px"></div>
+      <div class="grid2">
+        <div class="card theme-card reveal"><h3>Theme 01: Emerging Technologies</h3><div class="theme-sub">Leveraging AI, IoT and Digital Solutions for Real-World Challenges.</div><div class="theme-list"><p>Artificial Intelligence and Machine Learning</p><p>Software, Mobile Applications and Digital Platforms</p><p>Robotics, Automation and IoT</p><p>Cybersecurity and Data-driven Solutions</p></div></div>
+        <div class="card theme-card reveal"><h3>Theme 02: Entrepreneurship and Innovation</h3><div class="theme-sub">Technology-Driven Ideas for Economic Growth and New Opportunities.</div><div class="theme-list"><p>Technology-based Startups and Business Models</p><p>E-commerce and Digital Marketplaces</p><p>FinTech and Digital Payment Solutions</p><p>Local Business Transformation</p><p>Employment and Skill Development Platforms</p></div></div>
+        <div class="card theme-card reveal"><h3>Theme 03: Social Innovation and Community Development</h3><div class="theme-sub">Using Technology to Address Social Challenges and Improve Lives.</div><div class="theme-list"><p>Digital Solutions for Education and Healthcare</p><p>Rural Development and Public Service Delivery</p><p>Social Inclusion and Accessibility</p><p>Community Empowerment</p><p>Technology for Disaster Management</p></div></div>
+        <div class="card theme-card reveal"><h3>Theme 04: Sustainable Development and Environmental Solutions</h3><div class="theme-sub">Innovating Technology-Based Solutions for a Sustainable Future.</div><div class="theme-list"><p>Renewable Energy and Energy Efficiency</p><p>Smart Agriculture and Food Security</p><p>Waste Management and Recycling</p><p>Climate Change and Environmental Protection</p><p>Sustainable Infrastructure and Urban Solutions</p></div></div>
+      </div>
+    </div>
+
+    <div class="theme-group" data-group="robotics">
+      <div style="height:36px"></div><div class="dash"></div>
+      <h2 class="sec">PRATIGYA 2.0 · Robotics Themes</h2>
+      <p class="lead">Design, build and program robotic systems for the arena — autonomous, combat and field robotics platforms.</p>
+      <div style="height:20px"></div>
+      <div class="grid3">
+        <div class="card theme-card reveal"><h3>THEME 1: Autonomous Navigation &amp; Line-Following Systems</h3><div class="theme-sub">High-Speed Path Tracking, PID Control and Intelligent Sensing</div><p>Precision autonomous bots engineered for rapid path tracking, obstacle avoidance and real-time decision making.</p><div style="height:12px"></div><div class="theme-list"><p>High-speed PID line following and junction solving</p><p>Ultrasonic, LiDAR and IR sensor fusion navigation</p><p>Maze solving and autonomous path optimization</p><p>Microcontroller and embedded real-time control</p><p>Low-latency motor driver and power architecture</p></div></div>
+        <div class="card theme-card reveal"><h3>THEME 2: Robo-Combat, Sumo &amp; Mechanical Arena</h3><div class="theme-sub">Torque, Structural Rigidity and Strategic Arena Control</div><p>Rugged wired or wireless mechanical bots built for traction, pushing power and tactical arena performance.</p><div style="height:12px"></div><div class="theme-list"><p>Autonomous and RC Robo-Sumo chassis engineering</p><p>Robo-Soccer and precision ball-handling mechanisms</p><p>High-torque drivetrain and differential steering</p><p>Impact-resistant frame fabrication and battery safety</p><p>RF / Bluetooth telemetry and low-lag manual control</p></div></div>
+        <div class="card theme-card reveal"><h3>THEME 3: Disaster-Response Rovers, Drones &amp; Mechatronics</h3><div class="theme-sub">Field Robotics for Terrain Mobility, Rescue and Automation</div><p>Practical robotic platforms designed for rugged terrain, search-and-rescue support, agriculture and industrial tasks.</p><div style="height:12px"></div><div class="theme-list"><p>All-terrain rocker-bogie and tracked rescue rovers</p><p>Robotic arms, pick-and-place manipulators and grippers</p><p>Autonomous UAV / drone stabilization and payload delivery</p><p>Remote camera telemetry and environmental hazard sensing</p><p>Smart agricultural and automated inspection robotics</p></div></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ PROGRAMME ============ -->
+<main class="view" id="view-programme">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Programme</b></span><span class="tagpill">STRUCTURE · 3 PHASES</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">National Programme</div>
+    <h1 class="page">Programme, Schedule &amp; Guidelines</h1>
+    <p class="lead">Structured across three core phases — Panel Discussion, Main Events, and the Grand Closing Ceremony — designed for technical excellence and nationwide collaboration.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">A three-phase national programme</h2>
+    <p class="lead">The proposal structures PRATIGYA 2.0 for continuous campus engagement, technical skill-building and a grand final showcase.</p>
+    <div style="height:22px"></div>
+    <div class="grid3" id="phase-grid-2"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div><div class="eyebrow">Schedule &amp; Timeline</div>
+    <h2 class="sec">Program schedule PDF</h2>
+    <p class="lead">The official downloadable program schedule PDF will be shared here once finalized by the organizing committee.</p>
+    <div style="height:22px"></div>
+    <div class="grid2">
+      <div class="card reveal">
+        <span class="tier">▤ OFFICIAL PDF · PENDING RELEASE</span>
+        <p style="color:var(--teal);font-weight:700;font-size:13.5px">◷ Target: Magh 16, 2083 B.S. · 10:00 AM</p>
+        <h3 style="margin-top:12px">PRATIGYA 2.0 · Official Schedule Document</h3>
+        <p>Detailed session timings, hall allocations for Project Exhibition, Idea-verse 2026 pitch slots, and Robotics arena inspection windows are coming soon. Please check back for the official downloadable PDF.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn-white" disabled style="opacity:.65">▤ Schedule PDF coming soon</button>
+          <button class="btn-white" id="printBtn">▤ View programme brief</button>
+        </div>
+        <p id="briefNote" style="display:none;margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px">Programme brief — Phase 1: Panel Discussion &amp; Technical Orientation · Phase 2: TechNova 2026, BUILDX 2026, Robotics &amp; Engineering Darpan · Phase 3: Engineering Darpan Launch, Awards &amp; Grand Closing Ceremony. Target: Magh 16, 2083 B.S., 10:00 AM, School of Engineering, Far Western University.</p>
+      </div>
+      <div class="card flow reveal">
+        <div class="eyebrow teal" style="margin-bottom:18px">Provisional Flow Outline</div>
+        <p><small>PHASE 01 · OPENING &amp; DIALOGUE</small><b>Panel Discussion &amp; Technical Orientation</b></p>
+        <p><small>PHASE 02 · COMPETITIVE SHOWCASE</small><b>TechNova 2026 · BUILDX 2026 · Robotics · Engineering Darpan</b></p>
+        <p style="border-color:var(--gold)"><small>PHASE 03 · FINALE</small><b>Engineering Darpan Launch, Awards &amp; Grand Closing Ceremony</b></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">General participation information</h2>
+    <p class="lead">Use this overview to start preparing. The organizing committee will publish confirmed rules and logistics before registration opens.</p>
+    <div style="height:22px"></div>
+    <div class="grid3">
+      <div class="card reveal"><h3>Who can participate</h3><ul class="ticks"><li>Students from schools and colleges across Nepal are invited.</li><li>Choose the competition that matches your entry.</li><li>Age, grade and team-size requirements: <span class="tba">To be announced</span></li></ul></div>
+      <div class="card reveal"><h3>Preparing your entry</h3><ul class="ticks"><li>Be ready to explain the problem, your approach and the outcome.</li><li>All competition themes are listed on the Competitions page.</li><li>Submission format and judging rubric: <span class="tba">To be announced</span></li></ul></div>
+      <div class="card reveal"><h3>Event arrangements</h3><ul class="ticks"><li>Target showcase launch: Magh 16, 2083 B.S. at 10:00 AM (official schedule details to be confirmed)</li><li>Venue and schedule: see the Programme page; schedule PDF coming soon.</li><li>Registration fee: NPR 2,000 (payable via Cash / on-site or the Bank QR shown in the registration form).</li></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Our national participation target</h2>
+    <p class="lead">PRATIGYA 2.0 aims to engage students and institutions across Mahendranagar, Dhangadhi, the Far-Western region and Nepal.</p>
+    <div style="height:22px"></div>
+    <div class="grid5" id="target-grid"></div>
+  </div></section>
+</main>
+
+<!-- ============ GALLERY ============ -->
+<main class="view" id="view-gallery">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Gallery</b></span><span class="tagpill">ARCHIVE · 7 HIGHLIGHTS</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Archive · 2079 BS</div>
+    <h1 class="page">PRATIGYA Season 1 Gallery</h1>
+    <p class="lead">Look back at the project demonstrations, civil engineering models, and official Engineering Darpan moments from PRATIGYA Season 1 at Far Western University.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="dash"></div><div class="eyebrow">Memories &amp; Moments</div>
+    <h2 class="sec">PRATIGYA Season 1 Gallery</h2>
+    <p class="lead">Highlights from the first season, a two-day university-level student festival organized in 2079 by SOES, School of Engineering, Far Western University.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px;flex-wrap:wrap;gap:8px"><span class="eyebrow">07 Photographs</span><span style="color:var(--muted);font-size:13px">Click any photograph to view details</span></div>
+    <div class="gal-grid">
+      <div class="gal g1 reveal"><div class="cap"><small>EVENT HIGHLIGHTS</small><h3>Official Ceremony</h3></div></div>
+      <div class="gal g2 reveal"><div class="cap"><small>PROJECT EXHIBITION</small><h3>Project Demonstration</h3></div></div>
+      <div class="gal g3 reveal"><div class="cap"><small>STUDENT PROJECTS</small><h3>Engineering Innovation</h3></div></div>
+      <div class="gal g4 reveal"><div class="cap"><small>ENGINEERING MODELS</small><h3>Infrastructure Design</h3></div></div>
+      <div class="gal g5 reveal"><div class="cap"><small>CIVIL ENGINEERING</small><h3>Bridge Engineering</h3></div></div>
+      <div class="gal g7 tall reveal"><div class="cap"><small>INNOVATION SHOWCASE</small><h3>Smart City Projects</h3></div></div>
+      <div class="gal g6 reveal" style="grid-column:span 2"><div class="cap"><small>CIVIL ENGINEERING</small><h3>Madan Chowk Model</h3></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--muted)"><span>PRATIGYA SEASON 1 · 2079</span><span>Captured moments. Lasting memories.</span></div>
+  </div></section>
+  <section><div class="wrap" id="about-block-gallery"></div></section>
+</main>
+
+<!-- ============ SPONSORS ============ -->
+<main class="view" id="view-sponsors">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Sponsors</b></span><span class="tagpill">PARTNERSHIPS · 6 TIERS</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Partner With Us</div>
+    <h1 class="page">Sponsorship Opportunities</h1>
+    <p class="lead">Collaborate with the School of Engineering, Far Western University to connect with students, faculty, and engineering innovators across Nepal.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="dash"></div><div class="eyebrow">Partnerships &amp; Branding</div>
+    <h2 class="sec">Sponsorship opportunities</h2>
+    <p class="lead">Sponsorship connects your organization with 5,000+ visitors, 500K+ social media reach and a focused audience of students, professionals and industry leaders.</p>
+    <div style="height:22px"></div>
+    <div class="grid3">
+      <div class="card reveal"><span class="tier">TIER 01</span><h3>Title Sponsor</h3><p>Highest visibility, an 8 ft × 8 ft main-centre stall, dedicated stage time and event naming rights.</p></div>
+      <div class="card reveal"><span class="tier">TIER 02</span><h3>Powered By</h3><p>Comprehensive digital and print integration, a 5 ft × 5 ft high-traffic stall and co-branding on key materials.</p></div>
+      <div class="card reveal"><span class="tier">TIER 03</span><h3>In Association With</h3><p>Print and social-media brand integration, promotional video support and closing ceremony presence.</p></div>
+      <div class="card reveal"><span class="tier">TIER 04</span><h3>Event Sponsor</h3><p>Logo placement, a standard stall and recognition across event materials and social media.</p></div>
+      <div class="card reveal"><span class="tier">TIER 05</span><h3>Refreshment Partner</h3><p>Brand visibility in food and beverage areas, stalls and hospitality branding across the event.</p></div>
+      <div class="card reveal"><span class="tier">TIER 06</span><h3>Media Partner</h3><p>Exclusive media coverage, interviews and branding on event media channels and press materials.</p></div>
+    </div>
+    <div class="cta-band reveal"><div><h3 style="margin:0 0 6px">Interested in partnering with PRATIGYA 2.0?</h3><p style="color:var(--muted);margin:0">Reach the SOES organizing committee directly for the official sponsorship prospectus.</p></div><a class="btn-grad" href="mailto:societyofengineeringstudent@gmail.com">Request sponsorship deck</a></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Our national participation target</h2>
+    <p class="lead">PRATIGYA 2.0 aims to engage students and institutions across Mahendranagar, Dhangadhi, the Far-Western region and Nepal.</p>
+    <div style="height:22px"></div>
+    <div class="grid5" id="target-grid-2"></div>
+  </div></section>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main class="view" id="view-about">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>About &amp; FAQ</b></span><span class="tagpill">SOES · FWU</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">SOES · Far Western University</div>
+    <h1 class="page">About, FAQs &amp; Organizing Committee</h1>
+    <p class="lead">Learn about the Society of Engineering Students (SOES), answers to frequently asked questions, and official committee contacts.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap" id="about-block-main"></div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Why take part?</h2>
+    <p class="lead">PRATIGYA 2.0 gives students a place to learn by doing, share their work and connect with peers from across Nepal.</p>
+    <div style="height:22px"></div>
+    <div class="grid4" id="why-grid-2"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Frequently asked questions</h2>
+    <div style="height:20px"></div>
+    <div class="faq" id="faq-list"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">Organizing committee</h2>
+    <p class="lead">Reach the team at the School of Engineering, Far Western University.</p>
+    <div style="height:22px"></div>
+    <div class="grid3">
+      <div class="card reveal"><h3>Organized by</h3><p>School of Engineering<br>Far Western University, Nepal</p></div>
+      <div class="card reveal"><h3>Email enquiries</h3><p>pratigya@fwu.edu.np</p><div style="height:14px"></div><a class="btn-white" href="mailto:pratigya@fwu.edu.np">Send an email</a></div>
+      <div class="card reveal"><h3>Phone enquiries</h3><p>+977 986-881-3091</p><div style="height:14px"></div><a class="btn-white" href="tel:+9779868813091">Call the committee</a></div>
+      <div class="card reveal"><h3>Pratigya Coordinator</h3><p>Pradeep Nath<br>+977 986-881-3091</p></div>
+      <div class="card reveal"><h3>SOES President</h3><p>Lokesh Joshi<br>+977 986-853-4261</p></div>
+      <div class="card reveal"><h3>Official Facebook</h3><p>Society of Engineering Students<br><a href="https://www.facebook.com/profile.php?id=100083543161885" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">View the SOES page</a></p></div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ REGISTER ============ -->
+<main class="view" id="view-register">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Register</b></span><span class="tagpill">REGISTRATION · NPR 2,000 PER TEAM</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Team Registration</div>
+    <h1 class="page">Team Registration</h1>
+    <p class="lead">Register your team for PRATIGYA 2.0. Choose your competition track, fill in your team details and pay the NPR 2,000 registration fee. Your registration code is generated instantly — the committee will review it and update your status.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="dash"></div>
+    <h2 class="sec">How registration works</h2>
+    <div style="height:22px"></div>
+    <div class="grid3">
+      <div class="card reveal"><div class="num">01</div><h3>Register your team</h3><p>Choose your track, complete the form and pay the NPR 2,000 fee. Your registration code is generated instantly.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>Committee review</h3><p>The organizing committee reviews your registration and verifies your payment.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>Approval &amp; confirmation</h3><p>Track your approval status anytime from your participant profile.</p></div>
+    </div>
+    <div style="height:26px"></div>
+    <div class="reg-grid">
+      <form class="fcard" id="regForm" novalidate>
+        <div class="rtabs" role="tablist" aria-label="Competition track">
+          <button type="button" class="rtab active" data-rtab="exhibition">Exhibition</button>
+          <button type="button" class="rtab" data-rtab="ideaverse">Idea-verse 2026</button>
+          <button type="button" class="rtab" data-rtab="robotics">Robotics</button>
+        </div>
+
+        <div class="rsec" data-rsec="exhibition">
+          <div class="fgroup">Exhibition project details</div>
+          <div class="field"><label for="ex-title">Project title *</label><input id="ex-title" type="text" placeholder="e.g. Smart Waste Management System"></div>
+          <div class="field"><label for="ex-theme">Theme / category *</label><select id="ex-theme"><option>Innovation &amp; Emerging Technology</option><option>Smart City &amp; Infrastructure</option><option>Environment &amp; Sustainability</option><option>Social Impact &amp; Community</option></select></div>
+          <div class="field"><label for="ex-desc">Project description *</label><textarea id="ex-desc" placeholder="Describe your prototype or model, the problem it solves, and how it works."></textarea></div>
+          <div class="field"><label for="ex-link">Demo video or project link (optional)</label><input id="ex-link" type="url" placeholder="https://"><div class="help">Add a public link to a demo video or project page.</div></div>
+        </div>
+
+        <div class="rsec" data-rsec="ideaverse" style="display:none">
+          <div class="fgroup">Idea-verse 2026 ideathon entry</div>
+          <div class="field"><label for="iv-theme">Ideathon theme *</label><select id="iv-theme"><option>AI &amp; Machine Learning</option><option>Climate &amp; Sustainability</option><option>FinTech &amp; Digital Nepal</option><option>Smart Cities &amp; HealthTech</option></select></div>
+          <div class="field"><label for="iv-problem">Problem you want to solve *</label><textarea id="iv-problem" placeholder="Describe the problem your idea addresses and who it affects."></textarea></div>
+          <div class="field"><label for="iv-tools">Planned tools or technologies *</label><input id="iv-tools" type="text" placeholder="e.g. Python, TensorFlow, React, IoT sensors"></div>
+        </div>
+
+        <div class="rsec" data-rsec="robotics" style="display:none">
+          <div class="fgroup">Robotics competition entry</div>
+          <div class="field"><label for="rb-theme">Robotics theme *</label><select id="rb-theme"><option>Autonomous Navigation &amp; Line Following</option><option>Robo-Combat / Sumo &amp; Mechanical Arena</option><option>Disaster-Response Rovers, Drones &amp; Mechatronics</option></select></div>
+          <div class="field"><label for="rb-name">Bot / system name *</label><input id="rb-name" type="text" placeholder="e.g. Pulse-X Autonomous"></div>
+          <div class="field"><label for="rb-cat">Robotics category *</label><select id="rb-cat"><option>Autonomous Navigation &amp; Line Following</option><option>Robo-Combat / Sumo &amp; Mechanical Arena</option><option>Disaster-Response Rovers, Drones &amp; Mechatronics</option></select></div>
+          <div class="field"><label for="rb-specs">Robot specs &amp; design summary *</label><textarea id="rb-specs" placeholder="Describe microcontroller, sensors, actuators, power source, and arena strategy."></textarea></div>
+          <div class="field"><label for="rb-link">Test video or repository link (optional)</label><input id="rb-link" type="url" placeholder="https://"><div class="help">Use an http:// or https:// link.</div></div>
+        </div>
+
+        <div class="fgroup">Team details</div>
+        <div class="field"><label for="rg-team">Team name *</label><input id="rg-team" type="text" placeholder="e.g. Team Innovators" required></div>
+        <div class="field"><label for="rg-size">Team size *</label><select id="rg-size"><option>3 members</option><option>4 members</option><option>5 members</option></select></div>
+        <div class="field"><label for="rg-inst">Institution / college *</label><input id="rg-inst" type="text" placeholder="e.g. Far Western University" required></div>
+
+        <div class="fgroup">Team leader</div>
+        <div class="field"><label for="rg-leader">Leader name *</label><input id="rg-leader" type="text" placeholder="e.g. Aarav Bist" required></div>
+        <div class="field"><label for="rg-email">Leader email *</label><input id="rg-email" type="email" placeholder="leader@example.com" required></div>
+        <div class="field"><label for="rg-phone">Leader phone *</label><input id="rg-phone" type="tel" placeholder="98XXXXXXXX" required></div>
+
+        <div class="fgroup">Team members</div>
+        <div class="field"><label for="rg-members">Member names</label><input id="rg-members" type="text" placeholder="Member 2, Member 3, Member 4 — comma separated"></div>
+
+        <div class="fgroup">Payment (NPR 2,000)</div>
+        <div class="field"><label for="rg-pay">Payment method *</label><select id="rg-pay"><option>Cash — Pay at the organizing desk</option><option>Bank QR — Pay via QR code and upload proof</option></select></div>
+        <div class="note-box">Payment verification: The committee verifies every payment before approving a registration. Keep your payment receipt or transaction ID safe.</div>
+        <div style="height:18px"></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Submit Registration — NPR 2,000</button>
+        <div class="success-box" id="regSuccess">
+          <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Registration submitted successfully!</p>
+          <p style="margin:0 0 6px;color:var(--muted)">Your registration code is</p>
+          <b class="code" id="regCode">PRT-2.0-000000</b>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">The committee will review your registration and payment, and update your status in your profile. Keep this code safe for all future reference.</p>
+        </div>
+      </form>
+      <aside class="fcard">
+        <div class="fgroup" style="margin-top:0">About registration</div>
+        <div class="info-list">
+          <div><b>Registration fee</b><span>NPR 2,000 per team</span></div>
+          <div><b>Team size</b><span>3–5 members</span></div>
+          <div><b>Registration code</b><span>Generated instantly on submission</span></div>
+          <div><b>Approval</b><span>Committee review — track status in your profile</span></div>
+          <div><b>Deadline</b><span>Before Magh 16, 2083 B.S.</span></div>
+          <div><b>Need help?</b><span>Email <a class="formlink" href="mailto:pratigya@fwu.edu.np">pratigya@fwu.edu.np</a> or call <a class="formlink" href="tel:+9779868813091">+977 986-881-3091</a></span></div>
+        </div>
+        <p style="margin:18px 0 0"><a class="formlink" href="#" data-nav="login">Already have an account? Login</a></p>
+      </aside>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ LOGIN ============ -->
+<main class="view" id="view-login">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Login</b></span><span class="tagpill" id="loginBadge">PARTICIPANT</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal" id="loginEyebrow">PARTICIPANT LOGIN</div>
+    <h1 class="page" id="loginH1">Welcome Back</h1>
+    <p class="lead" id="loginIntro">Login to your participant account to view your profile, track your registration status and manage your teams.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="fcard center-card">
+      <div class="fgroup" style="margin-top:0">Select login role</div>
+      <div class="rtabs" role="tablist" aria-label="Login role">
+        <button type="button" class="ltab active" data-ltab="user">User</button>
+        <button type="button" class="ltab" data-ltab="admin">Admin</button>
+      </div>
+      <form id="userLoginForm" novalidate>
+        <div class="field"><label for="lg-email">Email address *</label><input id="lg-email" type="email" placeholder="example@gmail.com" required></div>
+        <div class="field"><label for="lg-pass">Password *</label><input id="lg-pass" type="password" placeholder="Enter your password" required></div>
+        <p style="margin:4px 0 16px;text-align:right"><a class="formlink" href="#" data-nav="forgot">Forgot password?</a></p>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Login</button>
+        <p style="margin:16px 0 0;text-align:center;color:var(--muted);font-size:14.5px">Don't have an account? <a class="formlink" href="#" data-nav="signup">Create an account</a></p>
+      </form>
+      <form id="adminLoginForm" style="display:none" novalidate>
+        <div class="note-box" style="margin-bottom:16px">Committee Admin access is login-only. Enter your authorized admin email and password to proceed straight to the Admin Dashboard.</div>
+        <div class="field"><label for="ad-email">Admin email address *</label><input id="ad-email" type="email" placeholder="admin@example.com" required></div>
+        <div class="field"><label for="ad-pass">Admin password *</label><input id="ad-pass" type="password" placeholder="Enter your password" required></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Login to Admin Dashboard</button>
+      </form>
+      <div class="success-box" id="loginNote"><p style="margin:0;color:var(--muted);line-height:1.6">The participant portal is not connected in this replica, so sign-in can't be completed here. On the live site this continues to your profile or the Admin Dashboard.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ SIGN UP ============ -->
+<main class="view" id="view-signup">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Sign Up</b></span><span class="tagpill">PARTICIPANT REGISTRATION</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Create Account</div>
+    <h1 class="page">Create Your Account</h1>
+    <p class="lead">Create a participant account to save your profile details once, auto-fill competition forms, and track approval status from your profile.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <form class="fcard center-card" id="signupForm" novalidate>
+      <div class="fgroup">Account details</div>
+      <div class="field"><label for="su-name">Full name *</label><input id="su-name" type="text" placeholder="e.g. Aarav Bist" required></div>
+      <div class="field"><label for="su-email">Email address *</label><input id="su-email" type="email" placeholder="example@gmail.com" required></div>
+      <div class="field"><label for="su-pass">Password *</label><input id="su-pass" type="password" placeholder="Create a strong password (min 6 characters)" required minlength="6"></div>
+      <div class="fgroup">Profile defaults (optional)</div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px">Save these now or update anytime inside your profile to auto-fill team forms.</p>
+      <div class="field"><label for="su-inst">Institution / college</label><input id="su-inst" type="text" placeholder="e.g. Far Western University"></div>
+      <div class="field"><label for="su-phone">Phone number</label><input id="su-phone" type="tel" placeholder="98XXXXXXXX"></div>
+      <div class="field"><label for="su-team">Default team name</label><input id="su-team" type="text" placeholder="e.g. Team Innovators"></div>
+      <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Create Account</button>
+      <p style="margin:16px 0 0;text-align:center;color:var(--muted);font-size:14.5px">Already have an account? <a class="formlink" href="#" data-nav="login">Login to your account</a></p>
+      <div class="success-box" id="signupNote"><p style="margin:0;color:var(--muted);line-height:1.6">Accounts are not connected in this replica, so your account can't be created here. On the live site this creates your participant account and continues to your profile.</p></div>
+    </form>
+  </div></section>
+</main>
+
+<!-- ============ FORGOT PASSWORD ============ -->
+<main class="view" id="view-forgot">
+  <div class="wrap pagehead">
+    <div class="crumb"><span>Home &nbsp;›&nbsp; <b>Forgot Password</b></span><span class="tagpill">ACCOUNT RECOVERY</span></div>
+    <div style="height:26px"></div><div class="dash"></div>
+    <div class="eyebrow teal">Account Recovery</div>
+    <h1 class="page">Reset Your Password</h1>
+    <p class="lead">We will email a 6-digit verification code to confirm your account before allowing a password reset.</p>
+  </div>
+  <section style="padding-top:36px"><div class="wrap">
+    <div class="fcard center-card">
+      <div class="steps3" id="fpSteps"><span class="on" data-fpstep="1">1. Email</span><span data-fpstep="2">2. 6-Digit Code</span><span data-fpstep="3">3. New Password</span></div>
+      <form id="fpStep1" novalidate>
+        <div class="field"><label for="fp-email">Account email address *</label><input id="fp-email" type="email" placeholder="example@gmail.com" required><div class="help">We will send a 6-digit reset verification code directly to this email inbox.</div></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Send 6-Digit Verification Code</button>
+        <p style="margin:16px 0 0;text-align:center"><a class="formlink" href="#" data-nav="login">Back to Login</a></p>
+      </form>
+      <form id="fpStep2" style="display:none" novalidate>
+        <div class="field"><label for="fp-code">6-digit verification code *</label><input id="fp-code" type="text" inputmode="numeric" maxlength="6" placeholder="Enter the 6-digit code" required><div class="help">Enter the code sent to your email inbox. In this replica any 6-digit code continues to the next step.</div></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Verify Code</button>
+        <p style="margin:16px 0 0;text-align:center"><a class="formlink" href="#" data-nav="login">Back to Login</a></p>
+      </form>
+      <form id="fpStep3" style="display:none" novalidate>
+        <div class="field"><label for="fp-new">New password *</label><input id="fp-new" type="password" placeholder="Create a strong password (min 6 characters)" required minlength="6"></div>
+        <div class="field"><label for="fp-confirm">Confirm new password *</label><input id="fp-confirm" type="password" placeholder="Re-enter your new password" required></div>
+        <button class="btn-grad" type="submit" style="width:100%;justify-content:center">Reset Password</button>
+      </form>
+      <div class="success-box" id="fpDone">
+        <p style="margin:0 0 6px;font-weight:800;color:var(--ink)">Password reset complete</p>
+        <p style="margin:0;color:var(--muted);line-height:1.6">Your password has been reset in this replica walkthrough. <a class="formlink" href="#" data-nav="login">Back to Login</a> to sign in.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- footer -->
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,70 480,5 720,30 C960,55 1200,10 1440,35 L1440,70 L0,70 Z" fill="#5db3cc" opacity=".55"/><path d="M0,50 C260,15 520,65 780,40 C1040,15 1240,55 1440,45 L1440,70 L0,70 Z" fill="#0a3357"/></svg>
+<footer>
+  <div class="wrap-wide">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="dev">प्रतिज्ञा</span> <span>2.0</span></div>
+        <p>Nepal National Tech-Fest &amp; Exhibition. Organized by the School of Engineering, Far Western University, Nepal.</p>
+        <div class="mono">SOES · FWU · MAGH 16, 2083 B.S. · 10 AM</div>
+      </div>
+      <div><h4>Explore</h4>
+        <a href="#" data-nav="competitions">Competitions &amp; Themes</a>
+        <a href="#" data-nav="programme">Programme &amp; Schedule</a>
+        <a href="#" data-nav="register">Team Registration</a>
+        <a href="#" data-nav="gallery">Season 1 Gallery</a>
+        <a href="#" data-nav="sponsors">Sponsorship Tiers</a>
+      </div>
+      <div><h4>Participant Portal</h4>
+        <a href="#" data-nav="login">Participant Login / Sign Up</a>
+        <a href="#" data-nav="login">My Profile &amp; Status</a>
+        <a href="#" data-nav="about">School of Engineering &amp; FAQs</a>
+        <a href="https://fwu.edu.np" target="_blank" rel="noopener">Far Western University</a>
+      </div>
+      <div><h4>Contact SOES</h4>
+        <p>Reach the Society of Engineering Students and Far Western University channels directly.</p>
+        <div class="socials">
+          <a class="s-fb" href="https://www.facebook.com/profile.php?id=100083543161885" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a class="s-mail" href="mailto:societyofengineeringstudent@gmail.com" aria-label="Email">M</a>
+          <a class="s-tel" href="tel:+9779868534261" aria-label="Phone">☎</a>
+        </div>
+        <p style="font-size:13px">Contact Developer: <b style="color:#fff">+977 9767461623</b></p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 School of Engineering, Far Western University, Nepal. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+var tracksHTML =
+ '<div class="card track reveal"><div class="art"><svg viewBox="0 0 300 130"><g fill="none" stroke="#dff4ff" stroke-width="2.5"><rect x="18" y="38" width="66" height="52" rx="8"/><rect x="118" y="22" width="66" height="84" rx="8"/><rect x="218" y="38" width="66" height="52" rx="8"/><line x1="30" y1="56" x2="72" y2="56"/><line x1="30" y1="68" x2="62" y2="68"/><line x1="230" y1="56" x2="272" y2="56"/><line x1="230" y1="68" x2="262" y2="68"/><line x1="10" y1="112" x2="290" y2="112"/></g><circle cx="151" cy="52" r="13" fill="#c9f5e9"/></svg></div><div class="body"><h3>Project Exhibition &amp; Model Making Competition</h3><p>Present a project, prototype or physical model that addresses a real need. Demonstrate its design, function and practical application to the judging panel and visitors.</p><div class="mini"><p>Projects and physical models compete under the same competition</p><p style="margin-top:10px">Team size and display requirements: <span class="tba">To be announced</span></p></div><button class="btn-grad" data-nav="register" data-track="exhibition">Register for exhibition</button><button class="btn-white" data-nav="competitions">Explore themes</button></div></div>'
++'<div class="card track reveal"><div class="art"><svg viewBox="0 0 300 130"><g fill="none" stroke="#dff4ff" stroke-width="2.5"><circle cx="150" cy="62" r="44"/><circle cx="150" cy="62" r="56" stroke-dasharray="8 9"/></g><path d="M150 38 a17 17 0 0 1 9 32 c-3 2-4 4-4 7 h-10 c0-3-1-5-4-7 a17 17 0 0 1 9-32Z" fill="none" stroke="#eafcff" stroke-width="2.5"/><text x="150" y="124" text-anchor="middle" fill="#eafcff" font-size="10" letter-spacing="3">IDEAS INTO IMPACT</text></svg></div><div class="body"><h3>Idea-verse 2026</h3><p>An ideathon for teams to identify real-world challenges, develop original and practical solutions, and present their ideas to a judging panel.</p><div class="mini"><p>Challenge-based ideation and final pitch</p><p style="margin-top:10px">Team size and rules: <span class="tba">To be announced</span></p></div><button class="btn-grad" data-nav="register" data-track="ideaverse">Register for Idea-verse 2026</button><button class="btn-white" data-nav="competitions">Explore themes</button></div></div>'
++'<div class="card track reveal"><div class="art"><svg viewBox="0 0 300 130"><g fill="none" stroke="#dff4ff" stroke-width="2.5"><rect x="103" y="42" width="94" height="52" rx="14"/><line x1="150" y1="42" x2="150" y2="24"/><circle cx="150" cy="20" r="4" fill="#dff4ff"/><rect x="88" y="56" width="14" height="26" rx="6"/><rect x="198" y="56" width="14" height="26" rx="6"/></g><circle cx="134" cy="68" r="5" fill="#aef2d8"/><circle cx="166" cy="68" r="5" fill="#aef2d8"/><text x="150" y="122" text-anchor="middle" fill="#eafcff" font-size="9" letter-spacing="2">AUTONOMOUS · ARENA · MECHATRONICS</text></svg></div><div class="body"><h3>Robotics</h3><p>Design, build and program autonomous or remotely piloted robotic systems capable of navigating challenges, precision tasks and arena trials.</p><div class="mini"><p>Hardware engineering, embedded control &amp; sensor integration</p><p style="margin-top:10px">Arena specs, weight limits and team rules: <span class="tba">To be announced</span></p></div><button class="btn-grad" data-nav="register" data-track="robotics">Register for Robotics</button><button class="btn-white" data-nav="competitions">Explore themes</button></div></div>';
+document.getElementById('home-tracks').innerHTML = tracksHTML;
+document.getElementById('comp-tracks').innerHTML = tracksHTML;
+
+var whyHTML =
+ '<div class="card reveal"><div class="num">01</div><h3>Build practical skills</h3><p>Apply classroom learning to a project, prototype, model or original idea.</p></div>'
++'<div class="card reveal"><div class="num">02</div><h3>Practice presenting</h3><p>Explain your approach, demonstrate your work and respond to questions.</p></div>'
++'<div class="card reveal"><div class="num">03</div><h3>Get feedback</h3><p>Hear perspectives from judges, visitors and fellow participants.</p></div>'
++'<div class="card reveal"><div class="num">04</div><h3>Meet collaborators</h3><p>Connect with students and the wider engineering community from across Nepal.</p></div>';
+document.getElementById('why-grid').innerHTML = whyHTML;
+document.getElementById('why-grid-2').innerHTML = whyHTML;
+
+var phaseHTML =
+ '<div class="card reveal"><div class="num">01</div><h3>Phase 1 · Panel Discussion</h3><p>Campus dialogue designed to exchange ideas, perspectives and experiences across engineering, technology and student innovation.</p></div>'
++'<div class="card reveal"><div class="num">02</div><h3>Phase 2 · Main Events</h3><p><b style="color:var(--ink)">IDEAVERSE 2026</b> presents hardware prototypes, software applications, IoT devices and research posters under “Innovation Beyond Boundaries.”</p><p style="margin-top:12px"><b style="color:var(--ink)">NIRMAAN 2026</b> showcases structural engineering, IoT modelling, sustainable infrastructure testing and architectural design.</p><p style="margin-top:12px"><b style="color:var(--ink)">Engineering Darpan Showcase</b> features engineering literature, technical articles and student achievements before official publication.</p></div>'
++'<div class="card reveal"><div class="num">03</div><h3>Phase 3 · Grand Closing Ceremony</h3><p>The official launch of Engineering Darpan, awards and certificate distribution, sponsor felicitation, cultural performances and formal closing remarks.</p></div>';
+document.getElementById('phase-grid').innerHTML = phaseHTML;
+document.getElementById('phase-grid-2').innerHTML = phaseHTML;
+
+var targetHTML =
+ '<div class="stat-card reveal"><b>5,000+</b><span>People reached</span></div>'
++'<div class="stat-card reveal"><b>500K+</b><span>Social reach</span></div>'
++'<div class="stat-card reveal"><b>15+</b><span>Events &amp; activities</span></div>'
++'<div class="stat-card reveal"><b>30+</b><span>Schools &amp; colleges</span></div>'
++'<div class="stat-card reveal"><b>400+</b><span>Participants</span></div>';
+document.getElementById('target-grid').innerHTML = targetHTML;
+document.getElementById('target-grid-2').innerHTML = targetHTML;
+
+var aboutHTML =
+ '<div class="dash"></div><h2 class="sec">A national stage for young engineers</h2>'
++'<div class="grid2" style="align-items:start"><div>'
++'<p style="color:var(--muted);line-height:1.8"><span class="dev">प्रतिज्ञा</span> 2.0 is the second edition of the annual student-focused initiative of the Society of Engineering Students (SOES), organized at Far Western University. It brings technical and non-technical activities, competitions, innovation and exhibitions into one national platform.</p>'
++'<p style="color:var(--muted);line-height:1.8">Building on PRATIGYA Season 1, a two-day university-level student festival held in 2079, the second edition promotes innovation, research, teamwork and practical learning beyond the classroom. Participants connect with fellow students, professionals and the wider engineering community.</p>'
++'<p style="color:var(--muted);line-height:1.8">SOES, founded in 2013, also promotes initiatives including Engineering Darpan. Far Western University YouthMappers, established in 2024, contributes mapping, geospatial skills and collaborative capacity-building.</p></div>'
++'<div class="grid2">'
++'<div class="card reveal"><div style="color:var(--teal);font-size:20px">◆</div><h3 style="margin-top:10px">Purpose</h3><p>A national platform to showcase technical skills.</p></div>'
++'<div class="card reveal"><div style="color:var(--teal);font-size:20px">✦</div><h3 style="margin-top:10px">Innovation</h3><p>Fresh ideas that solve real problems.</p></div>'
++'<div class="card reveal"><div style="color:var(--teal);font-size:20px">⚙</div><h3 style="margin-top:10px">Engineering creativity</h3><p>Building, designing and making.</p></div>'
++'<div class="card reveal"><div style="color:var(--teal);font-size:20px">⬡</div><h3 style="margin-top:10px">National participation</h3><p>Colleges and schools from across Nepal.</p></div>'
++'</div></div>';
+document.getElementById('about-block-main').innerHTML = aboutHTML;
+document.getElementById('about-block-gallery').innerHTML = aboutHTML;
+
+var faqs = [
+ ['Who can participate in PRATIGYA 2.0?','<span class="dev">प्रतिज्ञा</span> 2.0 is open to all colleges and schools across Nepal.'],
+ ['How do I register a team?','Open the Registration page, select your competition track (Project Exhibition &amp; Model Making, Idea-verse 2026, or Robotics), and submit the online form. Your registration code is generated immediately for committee review.'],
+ ['What is the registration fee and how do I pay?','The registration fee is NPR 2,000. Two payment options are available: Cash / on-site at the organizing desk or Bank QR directly inside the registration form. Verify the official committee account name before confirming your Bank QR payment.'],
+ ['When and where is the event?','The countdown targets Magh 16, 2083 B.S. at 10:00 AM, with confirmed venue details and exact timings published in an official update. The program schedule PDF will be added to the Programme page.'],
+ ['What is Idea-verse 2026?','Idea-verse 2026 is the ideathon at PRATIGYA 2.0. Participants develop and pitch solutions under one of the four published themes; schedule and detailed rules will be shared by the committee.'],
+ ['What does the Robotics track include?','The Robotics track covers Autonomous Navigation &amp; Line-Following Systems, Robo-Combat / Sumo &amp; Mechanical Arena, and Disaster-Response Rovers, Drones &amp; Mechatronics. Arena dimensions and hardware specs will be announced by the committee.'],
+ ['How can I contact the organizers?','Contact the School of Engineering, Far Western University, using the email or phone details below.']
+];
+document.getElementById('faq-list').innerHTML = faqs.map(function(f){
+ return '<div class="faq-item"><button type="button">'+f[0]+'<span class="plus">+</span></button><div class="faq-body">'+f[1]+'</div></div>';
+}).join('');
+document.querySelectorAll('.faq-item > button').forEach(function(b){
+ b.addEventListener('click',function(){ b.parentElement.classList.toggle('open'); });
+});
+
+/* navigation */
+function showView(name){
+ document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+ var el = document.getElementById('view-'+name);
+ if(el) el.classList.add('active');
+ document.querySelectorAll('.navlinks button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav')===name); });
+ document.getElementById('navlinks').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+ try{ history.replaceState(null,'','#'+name); }catch(e){}
+ bindReveals();
+}
+document.addEventListener('click',function(e){
+ var t = e.target.closest('[data-nav]');
+ if(t){ e.preventDefault(); var v=t.getAttribute('data-nav'); showView(v); if(v==='register' && t.getAttribute('data-track')) setRegTrack(t.getAttribute('data-track')); }
+});
+document.getElementById('menuBtn').addEventListener('click',function(){ document.getElementById('navlinks').classList.toggle('open'); });
+
+/* theme filters */
+document.querySelectorAll('.fbtn').forEach(function(b){
+ b.addEventListener('click',function(){
+   document.querySelectorAll('.fbtn').forEach(function(x){ x.classList.remove('active'); });
+   b.classList.add('active');
+   var f = b.getAttribute('data-filter');
+   document.querySelectorAll('.theme-group').forEach(function(g){
+     g.style.display = (f==='all' || g.getAttribute('data-group')===f) ? '' : 'none';
+   });
+ });
+});
+
+/* programme brief toggle */
+var pb = document.getElementById('printBtn');
+if(pb) pb.addEventListener('click',function(){ var n=document.getElementById('briefNote'); if(n) n.style.display = n.style.display==='none' ? 'block' : 'none'; });
+
+/* dark / light */
+var themeBtn = document.getElementById('themeBtn');
+var modes = ['System','Light','Dark']; var mi = 0;
+function applyTheme(){
+ var m = modes[mi];
+ themeBtn.textContent = (m==='System'?'🖥':m==='Light'?'☀':'🌙')+' '+m+' ▾';
+ var dark = m==='Dark' || (m==='System' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.classList.toggle('dark', dark);
+}
+themeBtn.addEventListener('click',function(){ mi=(mi+1)%3; applyTheme(); });
+applyTheme();
+
+/* countdown: Magh 16, 2083 B.S. ≈ 29 Jan 2027, 10:00 AM NPT */
+var target = new Date('2027-01-29T10:00:00+05:45').getTime();
+function tick(){
+ var diff = Math.max(0, target - Date.now());
+ var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+ var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent = String(v).padStart(2,'0'); };
+ set('cd-d',d); set('cd-h',h); set('cd-m',m); set('cd-s',s);
+}
+tick(); setInterval(tick,1000);
+
+/* progress + fish + reveals */
+var fish = document.getElementById('fish'); var fx=innerWidth/2, fy=300, tx=fx, ty=fy, fAng=0, fOp=0, lastMove=0;
+document.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; lastMove=Date.now(); });
+document.addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; lastMove=Date.now(); },{passive:true});
+(function loop(){
+ /* Lagging trail: a gentle lerp (0.11/frame) leaves the fish up to ~100px behind
+    after a fast cursor move, and it catches up within about a second. */
+ var px=fx, py=fy;
+ var dx = tx-fx, dy = ty-fy, dist = Math.sqrt(dx*dx+dy*dy);
+ fx += dx*0.11; fy += dy*0.11;
+ var vx = fx-px, vy = fy-py, spd = Math.sqrt(vx*vx+vy*vy);
+ /* Heading comes from the direction of TRAVEL (the fish's own velocity). The
+    artwork's nose points right (0deg in local space), so rotation = travel angle
+    keeps the head leading and the forked tail trailing on every heading. The
+    heading is smoothed along the shortest arc so it never snaps or flips. */
+ if(spd>0.35){
+  var target = Math.atan2(vy,vx)*180/Math.PI;
+  var diff = ((target - fAng + 540) % 360) - 180;
+  fAng += diff*0.22;
+ }
+ /* Motion-only effect: visible while the cursor is moving, fading out and
+    disappearing once the cursor rests for a moment; fades back in on movement. */
+ var want = (Date.now()-lastMove < 350) ? 0.85 : 0;
+ fOp += (want-fOp)*0.07;
+ if(fOp<0.01 && want===0) fOp=0;
+ fish.style.opacity = fOp.toFixed(3);
+ fish.style.transform = 'translate('+(fx-42)+'px,'+(fy-12)+'px) rotate('+fAng.toFixed(2)+'deg)';
+ requestAnimationFrame(loop);
+})();
+window.addEventListener('scroll',function(){
+ var h = document.documentElement;
+ var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+ document.getElementById('progress').style.width = p+'%';
+},{passive:true});
+var io;
+function bindReveals(){
+ if(!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')}); return; }
+ if(io) io.disconnect();
+ io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{threshold:.08});
+ document.querySelectorAll('.reveal:not(.in)').forEach(function(e){ io.observe(e); });
+}
+bindReveals();
+/* register track tabs + submit */
+function setRegTrack(name){
+ document.querySelectorAll('.rtab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-rtab')===name); });
+ document.querySelectorAll('.rsec').forEach(function(s){ s.style.display = s.getAttribute('data-rsec')===name ? '' : 'none'; });
+}
+document.querySelectorAll('.rtab').forEach(function(b){ b.addEventListener('click',function(){ setRegTrack(b.getAttribute('data-rtab')); }); });
+document.getElementById('regForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var code = 'PRT-2.0-' + Math.floor(100000 + Math.random()*900000);
+ document.getElementById('regCode').textContent = code;
+ var box = document.getElementById('regSuccess');
+ box.classList.add('show');
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* login role tabs + submit notes */
+function setLoginRole(role){
+ document.querySelectorAll('.ltab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-ltab')===role); });
+ var admin = role==='admin';
+ document.getElementById('userLoginForm').style.display = admin ? 'none' : '';
+ document.getElementById('adminLoginForm').style.display = admin ? '' : 'none';
+ document.getElementById('loginBadge').textContent = admin ? 'ADMIN' : 'PARTICIPANT';
+ document.getElementById('loginEyebrow').textContent = admin ? 'COMMITTEE ADMINISTRATION' : 'PARTICIPANT LOGIN';
+ document.getElementById('loginH1').textContent = admin ? 'Admin Portal Login' : 'Welcome Back';
+ document.getElementById('loginIntro').textContent = admin ? 'Committee administrators can log in using authorized credentials to manage team registrations and exports.' : 'Login to your participant account to view your profile, track your registration status and manage your teams.';
+ document.getElementById('loginNote').classList.remove('show');
+}
+document.querySelectorAll('.ltab').forEach(function(b){ b.addEventListener('click',function(){ setLoginRole(b.getAttribute('data-ltab')); }); });
+['userLoginForm','adminLoginForm'].forEach(function(id){
+ document.getElementById(id).addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('loginNote').classList.add('show'); });
+});
+document.getElementById('signupForm').addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('signupNote').classList.add('show'); });
+
+/* forgot password wizard */
+function fpGo(step){
+ [1,2,3].forEach(function(n){
+   document.getElementById('fpStep'+n).style.display = n===step ? '' : 'none';
+ });
+ document.querySelectorAll('#fpSteps span').forEach(function(s){ s.classList.toggle('on', +s.getAttribute('data-fpstep')===step); });
+ document.getElementById('fpDone').classList.remove('show');
+}
+document.getElementById('fpStep1').addEventListener('submit',function(e){ e.preventDefault(); fpGo(2); });
+document.getElementById('fpStep2').addEventListener('submit',function(e){
+ e.preventDefault();
+ var v = document.getElementById('fp-code').value.trim();
+ if(!/^\d{6}$/.test(v)){ document.getElementById('fp-code').focus(); return; }
+ fpGo(3);
+});
+document.getElementById('fpStep3').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(document.getElementById('fp-new').value !== document.getElementById('fp-confirm').value){ document.getElementById('fp-confirm').focus(); return; }
+ document.getElementById('fpStep3').style.display='none';
+ document.getElementById('fpDone').classList.add('show');
+});
+
+/* hero isometric stack: faint grid lines on both glass panels */
+(function(){
+ var NS='http://www.w3.org/2000/svg';
+ function grid(id,cy){
+  var g=document.getElementById(id); if(!g) return;
+  [-91,-65,-39,-13,13,39,65,91].forEach(function(o){
+   var a=document.createElementNS(NS,'line');
+   a.setAttribute('x1','20'); a.setAttribute('y1',(cy+98.8+o).toFixed(1));
+   a.setAttribute('x2','460'); a.setAttribute('y2',(cy-98.8+o).toFixed(1));
+   g.appendChild(a);
+   var b=document.createElementNS(NS,'line');
+   b.setAttribute('x1','20'); b.setAttribute('y1',(cy-98.8+o).toFixed(1));
+   b.setAttribute('x2','460'); b.setAttribute('y2',(cy+98.8+o).toFixed(1));
+   g.appendChild(b);
+  });
+ }
+ grid('gridUpper',118); grid('gridMid',162); grid('gridLower',205);
+})();
+
+/* hero cursor tilt: the glass stack leans TOWARD the cursor on both axes.
+   Driven by pointer movement over the whole hero section. Tracking is fast
+   (lerp 0.26/frame) so the panels answer the mouse immediately; only the
+   ease-back to rest on pointer leave is gentle (lerp 0.08).
+   Sign convention (verified at all four corners — every corner leans INTO
+   the cursor's corner, never away):
+     nx, ny = pointer offset from the hero centre, each in [-1, 1]
+     rotateY = +5 * nx   (cursor right -> right side swings toward viewer)
+     rotateX = -4 * ny   (cursor down  -> bottom swings toward viewer)
+   The tilt is position-driven and subtle: while the pointer rests anywhere
+   inside the hero, tRX/tRY stay set and the stack HOLDS that lean with no
+   decay; only pointerleave returns the targets to rest.
+   The "2.0" badge is drawn inside the same SVG as the panels, so it inherits
+   this exact transform and stays glued flat on the upper panel — there is no
+   separate badge transform to drift, slide or detach. */
+(function(){
+ var art=document.getElementById('heroArt');
+ var group=document.getElementById('tiltGroup');
+ if(!art||!group) return;
+ if(!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var hero=art.closest('.hero') || art.parentNode;
+ var MAX_Y=5, MAX_X=4;
+ var tRX=0,tRY=0,cRX=0,cRY=0,inside=false,raf=null;
+ function loop(){
+  var k = inside ? 0.26 : 0.08;
+  cRX+=(tRX-cRX)*k; cRY+=(tRY-cRY)*k;
+  if(Math.abs(tRX-cRX)<=0.02 && Math.abs(tRY-cRY)<=0.02){
+   cRX=tRX; cRY=tRY;
+   group.style.transform='rotateX('+cRX.toFixed(3)+'deg) rotateY('+cRY.toFixed(3)+'deg)';
+   raf=null; return;
+  }
+  group.style.transform='rotateX('+cRX.toFixed(3)+'deg) rotateY('+cRY.toFixed(3)+'deg)';
+  raf=requestAnimationFrame(loop);
+ }
+ function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+ hero.addEventListener('pointermove',function(e){
+  var r=hero.getBoundingClientRect();
+  if(!r.width||!r.height) return;
+  var nx=((e.clientX-r.left)/r.width-0.5)*2;
+  var ny=((e.clientY-r.top)/r.height-0.5)*2;
+  nx=Math.max(-1,Math.min(1,nx)); ny=Math.max(-1,Math.min(1,ny));
+  inside=true;
+  tRY=nx*MAX_Y; tRX=-ny*MAX_X;
+  kick();
+ });
+ hero.addEventListener('pointerleave',function(){ inside=false; tRX=0; tRY=0; kick(); });
+})();
+
+/* living crystal water: ripple rings + a soft water glow that trails the
+   pointer with a lag like the fish's, so the page background feels like
+   water the cursor is moving through. Canvas 2D, DPR capped at 1.5.
+   Ripples spawn throttled (~75ms) while the pointer moves and a larger
+   ring fires on press; each ring expands ~10px -> ~92-128px over
+   ~1.25-1.7s with a fainter inner ring, fading out and then removed.
+   Stronger inside the hero, subtler across the rest of the page.
+   The loop runs only while there is something to draw and stops when
+   the pointer rests. Disabled on touch/coarse pointers and under
+   prefers-reduced-motion (the CSS layer is hidden there too). The fish
+   above this layer is untouched and swims within the effect. */
+(function(){
+ if(!window.matchMedia) return;
+ if(matchMedia('(pointer:coarse)').matches) return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var cv=document.getElementById('waterFx'); if(!cv) return;
+ var ctx=cv.getContext('2d'); if(!ctx) return;
+ var DPR=Math.min(window.devicePixelRatio||1,1.5);
+ var W=0,H=0;
+ function resize(){
+  W=window.innerWidth; H=window.innerHeight;
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+ }
+ resize();
+ window.addEventListener('resize',resize,{passive:true});
+ var ripples=[];
+ var mx=W/2,my=Math.min(300,H/2),gx=mx,gy=my,glowA=0;
+ var lastSpawn=0,lastMoveT=-9999,running=false;
+ function inHero(x,y){
+  var art=document.getElementById('heroArt');
+  var home=document.getElementById('view-home');
+  if(!art||!home||!home.classList.contains('active')) return false;
+  var r=art.getBoundingClientRect();
+  return x>=r.left-40 && x<=r.right+40 && y>=r.top-40 && y<=r.bottom+40;
+ }
+ function spawn(x,y,big){
+  ripples.push({x:x,y:y,t0:performance.now(),
+   dur: big?1700:(1250+Math.random()*450),
+   maxR: big?130:(92+Math.random()*36),
+   s: inHero(x,y)?1:0.72});
+  if(ripples.length>42) ripples.splice(0,ripples.length-42);
+  kick();
+ }
+ function kick(){ if(!running){ running=true; requestAnimationFrame(frame); } }
+ document.addEventListener('pointermove',function(e){
+  if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;
+  mx=e.clientX; my=e.clientY;
+  var now=performance.now(); lastMoveT=now;
+  if(now-lastSpawn>=75){ lastSpawn=now; spawn(mx,my,false); }
+  kick();
+ },{passive:true});
+ document.addEventListener('pointerdown',function(e){
+  if(e.pointerType && e.pointerType==='touch') return;
+  mx=e.clientX; my=e.clientY; lastMoveT=performance.now();
+  spawn(mx,my,true);
+ },{passive:true});
+ function frame(now){
+  ctx.clearRect(0,0,W,H);
+  /* water glow: lags behind the pointer like the fish (lerp .09),
+     a pale-cyan shimmer ~260px across, fading away at rest */
+  gx+=(mx-gx)*0.09; gy+=(my-gy)*0.09;
+  var idle=now-lastMoveT>600;
+  var wantGlow=idle?0:0.13;
+  glowA+=(wantGlow-glowA)*0.06;
+  if(glowA>0.005){
+   var R=260;
+   var gr=ctx.createRadialGradient(gx,gy,0,gx,gy,R);
+   gr.addColorStop(0,'rgba(125,211,252,'+glowA.toFixed(3)+')');
+   gr.addColorStop(0.55,'rgba(125,211,252,'+(glowA*0.45).toFixed(3)+')');
+   gr.addColorStop(1,'rgba(125,211,252,0)');
+   ctx.fillStyle=gr;
+   ctx.beginPath(); ctx.arc(gx,gy,R,0,6.2832); ctx.fill();
+  }
+  /* ripple rings */
+  ripples=ripples.filter(function(r){ return now-r.t0<r.dur; });
+  for(var i=0;i<ripples.length;i++){
+   var r=ripples[i], p=(now-r.t0)/r.dur;
+   var ease=1-Math.pow(1-p,3);
+   var rad=10+(r.maxR-10)*ease;
+   var a=(1-p)*0.42*r.s;
+   ctx.beginPath(); ctx.arc(r.x,r.y,rad,0,6.2832);
+   ctx.strokeStyle='rgba(150,220,250,'+a.toFixed(3)+')';
+   ctx.lineWidth=1.6; ctx.stroke();
+   ctx.beginPath(); ctx.arc(r.x,r.y,rad*0.62,0,6.2832);
+   ctx.strokeStyle='rgba(255,255,255,'+(a*0.75).toFixed(3)+')';
+   ctx.lineWidth=1.1; ctx.stroke();
+  }
+  if(ripples.length||glowA>0.005){ requestAnimationFrame(frame); }
+  else { running=false; ctx.clearRect(0,0,W,H); }
+ }
+})();
+
+var start = (location.hash||'').replace('#','');
+if(['competitions','programme','gallery','sponsors','about','register','login','signup','forgot'].indexOf(start)>=0) showView(start);
+</script>
+</body>
+</html>
